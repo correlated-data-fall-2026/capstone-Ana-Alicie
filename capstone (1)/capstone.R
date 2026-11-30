@@ -1811,7 +1811,7 @@ return(data)
 #categories <- vallabels(new_data)
 
 # Remove the '#' before the following lines to rename variables using Qnames instead of Reference Numbers
-#new_data <- qnames(new_data)
+new_data <- qnames(new_data)
 #categories <- qnames(categories)
 
 # Produce summaries for the raw (uncategorized) data file
@@ -1823,3 +1823,6 @@ summary(new_data)
 #summary(categories)
 
 #************************************************************************************************************
+
+
+write_csv(new_data,file = '../raw_nlsy_data.csv')
