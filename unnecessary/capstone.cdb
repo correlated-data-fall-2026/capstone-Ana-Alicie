@@ -1,0 +1,2228 @@
+C00001.00    [CPUBID]                                       Survey Year: XRND
+  PRIMARY VARIABLE
+
+             ID CODE OF CHILD
+ 
+PUBLIC IDENTIFICATION CODE OF CHILD
+ 
+UNIVERSE: All biological children of NLSY79 mothers, regardless of age.
+ 
+   11551           1 TO 9999999: See Min & Max values below for range as of this
+                          release
+  -------
+   11551
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+TOTAL =========>   11551      MISSING(-7)       0
+ 
+Min:            201        Max:        1267501        Mean:           600544.28
+ 
+Lead In: None.
+Default Next Question: C00002.00
+--------------------------------------------------------------------------------
+C00002.00    [MPUBID]                                       Survey Year: XRND
+  PRIMARY VARIABLE
+
+             ID CODE OF MOTHER OF CHILD
+ 
+PUBLIC IDENTIFICATION CODE OF MOTHER OF CHILD
+ 
+UNIVERSE: All biological children of NLSY79 mothers, regardless of age.
+ 
+NOTE: SEE YOUTH REFERENCE NUMBER R(    1.)
+ 
+   11551           1 TO 12686: NLSY79 Public ID
+  -------
+   11551
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+TOTAL =========>   11551      MISSING(-7)       0
+ 
+Min:              2        Max:          12675        Mean:             6005.42
+ 
+Lead In: C00001.00[Default]
+Default Next Question: C00003.00
+--------------------------------------------------------------------------------
+C00053.00    [CRACE]                                        Survey Year: XRND
+  PRIMARY VARIABLE
+
+             RACE OF CHILD (MOTHER'S RACIAL/ETHNIC COHORT FROM SCREENER)
+ 
+RACE OF CHILD (MOTHER'S RACIAL/ETHNIC COHORT FROM SCREENER)
+ 
+NOTE: Child race/ethnicity is based on the report of the mother. See NLSY79 main
+Youth Reference Number R( 2147.)
+ 
+    2224       1 HISPANIC
+    3196       2 BLACK
+    6131       3 NON-BLACK, NON-HISPANIC
+  -------
+   11551
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+TOTAL =========>   11551      MISSING(-7)       0
+ 
+Min:              1        Max:              3        Mean:                2.34
+ 
+Lead In: C00052.00[Default]
+Default Next Question: C00054.00
+--------------------------------------------------------------------------------
+C00054.00    [CSEX]                                         Survey Year: XRND
+  PRIMARY VARIABLE
+
+             SEX OF CHILD
+ 
+SEX OF CHILD
+ 
+    5898       1 MALE
+    5651       2 FEMALE
+  -------
+   11549
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)       2
+TOTAL =========>   11551      MISSING(-7)       0
+ 
+Min:              1        Max:              2        Mean:                1.49
+ 
+Lead In: C00053.00[Default]
+Default Next Question: C00055.00
+--------------------------------------------------------------------------------
+C00057.00    [CYRB]                                         Survey Year: XRND
+  PRIMARY VARIABLE
+
+             DATE OF BIRTH OF CHILD - YEAR
+ 
+DATE OF BIRTH OF CHILD - YEAR
+ 
+    1223        1970 TO 1978: < before 1979
+     528        1979
+     607        1980
+     714        1981
+     703        1982
+     715        1983
+     657        1984
+     676        1985
+     618        1986
+     621        1987
+     585        1988
+     629        1989
+     495        1990
+     424        1991
+     402        1992
+     348        1993
+     303        1994
+     245        1995
+     229        1996
+     216        1997
+     156        1998
+     129        1999
+     100        2000
+      81        2001
+      48        2002
+      34        2003
+      24        2004
+      15        2005
+      11        2006
+       4        2007
+       3        2008
+       3        2009
+       2        2010
+       2        2011
+       1        2014
+  -------
+   11551
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+TOTAL =========>   11551      MISSING(-7)       0
+ 
+Min:           1970        Max:           2014        Mean:              1986.1
+ 
+Lead In: C00055.00[Default]
+Default Next Question: C00057.01
+--------------------------------------------------------------------------------
+C00070.00    [MAGEBIR]                                      Survey Year: XRND
+  PRIMARY VARIABLE
+
+             AGE OF MOTHER AT BIRTH OF CHILD
+ 
+AGE OF MOTHER AT BIRTH OF CHILD
+ 
+      37          10 TO 14
+    2074          15 TO 19
+    3642          20 TO 24
+    3045          25 TO 29
+    1818          30 TO 34
+     772          35 TO 39
+     140          40 TO 44
+      12          45 TO 49
+       5          50 TO 52
+  -------
+   11545
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)       6
+TOTAL =========>   11551      MISSING(-7)       0
+ 
+Min:             11        Max:             50        Mean:               25.24
+ 
+Lead In: C00058.00[Default]
+Default Next Question: C03200.00
+--------------------------------------------------------------------------------
+C00599.01    [HGCREV1986]                                   Survey Year: 1986
+  PRIMARY VARIABLE
+
+             HIGHEST GRADE COMPLETED BY MOTHER AS OF MAY 1 SURVEY YEAR (REVISED)
+ 
+HIGHEST GRADE COMPLETED BY MOTHER AS OF MAY 1 OF SURVEY YEAR 86 INT
+ 
+COMMENT: Child-based version of HGCREV86 from main Youth (R22580.01)
+ 
+       6       0 NONE
+       6       1 1ST GRADE
+       0       2 2ND GRADE
+      29       3 3RD GRADE
+      11       4 4TH GRADE
+      15       5 5TH GRADE
+      98       6 6TH GRADE
+     152       7 7TH GRADE
+     307       8 8TH GRADE
+     570       9 9TH GRADE
+     674      10 10TH GRADE
+     621      11 11TH GRADE
+    4730      12 12TH GRADE
+     856      13 1ST YR COL
+     839      14 2ND YR COL
+     528      15 3RD YR COL
+     910      16 4TH YR COL
+     106      17 5TH YR COL
+      59      18 6TH YR COL
+      24      19 7TH YR COL
+       6      20 8TH YR COL OR MORE
+       0      95 UNGRADED
+  -------
+   10547
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      27
+TOTAL =========>   10574      MISSING(-7)     977
+ 
+Min:              0        Max:             20        Mean:               12.19
+ 
+Lead In: C00599.00[Default]
+Default Next Question: C01117.00
+--------------------------------------------------------------------------------
+C03280.00    [PST0002]                                      Survey Year: XRND
+  PRIMARY VARIABLE
+
+             LENGTH OF GESTATION OF CHILD IN WEEKS
+ 
+LENGTH OF GESTATION OF CHILD IN WEEKS
+ 
+      81           0 TO 29: < 30
+      17          30
+     125          31
+      46          32
+     112          33
+      80          34
+     360          35
+     460          36
+     843          37
+     186          38
+    5987          39
+     309          40
+     991          41
+     311          42
+     149          43
+      22          44
+      18          45
+      13          46 TO 99999: 46+
+  -------
+   10110
+ 
+Refusal(-1)            1
+Don't Know(-2)         3
+Invalid Skip(-3)    1252
+TOTAL =========>   11366      MISSING(-7)     185
+ 
+Min:              3        Max:             51        Mean:               38.59
+ 
+Lead In: C03279.10[Default]
+Default Next Question: C03281.00
+--------------------------------------------------------------------------------
+C05730.00    [MOTOZ1986]                                    Survey Year: 1986
+  PRIMARY VARIABLE
+
+             MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE  86 INT
+ 
+      20           0 TO 64
+      20          65 TO 69
+     265          70 TO 84
+     788          85 TO 99
+     759         100 TO 114
+     321         115 TO 129
+      57         130 TO 144
+  -------
+    2230
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     144
+TOTAL =========>    2374      MISSING(-7)    9177
+ 
+Min:              0        Max:            142        Mean:               99.98
+ 
+Lead In: C05729.00[Default]
+Default Next Question: C05731.00
+--------------------------------------------------------------------------------
+C05801.00    [MATHZ1986]                                    Survey Year: 1986
+  PRIMARY VARIABLE
+
+             PIAT MATH:  TOTAL STANDARD SCORE
+ 
+PIAT MATH:  TOTAL STANDARD SCORE  86 INT
+ 
+      38          65 TO 69
+     260          70 TO 84
+     704          85 TO 99
+     733         100 TO 114
+     136         115 TO 129
+       9         130 TO 144
+  -------
+    1880
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     150
+TOTAL =========>    2030      MISSING(-7)    9521
+ 
+Min:             65        Max:            135        Mean:               97.43
+ 
+Lead In: C05800.00[Default]
+Default Next Question: C05802.00
+--------------------------------------------------------------------------------
+C05804.00    [RECOGZ1986]                                   Survey Year: 1986
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION:  TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION:  TOTAL STANDARD SCORE  86 INT
+ 
+      19          65 TO 69
+     145          70 TO 84
+     534          85 TO 99
+     793         100 TO 114
+     357         115 TO 129
+      25         130 TO 144
+  -------
+    1873
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     159
+TOTAL =========>    2032      MISSING(-7)    9519
+ 
+Min:             65        Max:            135        Mean:              103.25
+ 
+Lead In: C05803.00[Default]
+Default Next Question: C05805.00
+--------------------------------------------------------------------------------
+C05807.00    [COMPZ1986]                                    Survey Year: 1986
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION:  TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION: TOTAL STANDARD SCORE 86 INT
+ 
+      12          65 TO 69
+     104          70 TO 84
+     334          85 TO 99
+     574         100 TO 114
+     264         115 TO 129
+      23         130 TO 144
+  -------
+    1311
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     310
+TOTAL =========>    1621      MISSING(-7)    9930
+ 
+Min:             65        Max:            135        Mean:              104.23
+ 
+Lead In: C05806.00[Default]
+Default Next Question: C05809.00
+--------------------------------------------------------------------------------
+C05810.00    [PPVTZ1986]                                    Survey Year: 1986
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT):  TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL STANDARD SCORE 86 
+INT
+ 
+     328           0 TO 64
+     173          65 TO 69
+     682          70 TO 84
+     872          85 TO 99
+     586         100 TO 114
+     141         115 TO 129
+      15         130 TO 144
+       1         145 TO 9999: 145 +
+  -------
+    2798
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     423
+TOTAL =========>    3221      MISSING(-7)    8330
+ 
+Min:             20        Max:            147        Mean:               86.85
+ 
+Lead In: C05809.00[Default]
+Default Next Question: C05811.00
+--------------------------------------------------------------------------------
+C07934.00    [MOTOZ1988]                                    Survey Year: 1988
+  PRIMARY VARIABLE
+
+             MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE  88 INT
+ 
+       9           0 TO 64
+      15          65 TO 69
+     210          70 TO 84
+     716          85 TO 99
+     722         100 TO 114
+     351         115 TO 129
+      44         130 TO 144
+  -------
+    2067
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     242
+TOTAL =========>    2309      MISSING(-7)    9242
+ 
+Min:              0        Max:            141        Mean:              101.12
+ 
+Lead In: C07933.00[Default]
+Default Next Question: C07935.00
+--------------------------------------------------------------------------------
+C07996.00    [MATHZ1988]                                    Survey Year: 1988
+  PRIMARY VARIABLE
+
+             PIAT MATH:  TOTAL STANDARD SCORE
+ 
+PIAT MATH:  TOTAL STANDARD SCORE  88 INT
+ 
+       1           0 TO 64
+      82          65 TO 69
+     436          70 TO 84
+    1296          85 TO 99
+    1148         100 TO 114
+     249         115 TO 129
+      18         130 TO 144
+  -------
+    3230
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     183
+TOTAL =========>    3413      MISSING(-7)    8138
+ 
+Min:              0        Max:            135        Mean:               96.99
+ 
+Lead In: C07995.00[Default]
+Default Next Question: C07997.00
+--------------------------------------------------------------------------------
+C07999.00    [RECOGZ1988]                                   Survey Year: 1988
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION:  TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION:  TOTAL STANDARD SCORE  88 INT
+ 
+       1           0 TO 64
+      47          65 TO 69
+     329          70 TO 84
+    1036          85 TO 99
+    1248         100 TO 114
+     501         115 TO 129
+      47         130 TO 144
+  -------
+    3209
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     205
+TOTAL =========>    3414      MISSING(-7)    8137
+ 
+Min:              0        Max:            135        Mean:              101.32
+ 
+Lead In: C07998.00[Default]
+Default Next Question: C08000.00
+--------------------------------------------------------------------------------
+C08002.00    [COMPZ1988]                                    Survey Year: 1988
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION:  TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION:  TOTAL STANDARD SCORE  88 INT
+ 
+      53          65 TO 69
+     254          70 TO 84
+     777          85 TO 99
+     987         100 TO 114
+     363         115 TO 129
+      33         130 TO 144
+  -------
+    2467
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     315
+TOTAL =========>    2782      MISSING(-7)    8769
+ 
+Min:             65        Max:            135        Mean:              101.19
+ 
+Lead In: C08001.00[Default]
+Default Next Question: C08004.00
+--------------------------------------------------------------------------------
+C08005.00    [PPVTZ1988]                                    Survey Year: 1988
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT):  TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL STANDARD SCORE 88 
+INT
+ 
+     250           0 TO 64
+     122          65 TO 69
+     524          70 TO 84
+     682          85 TO 99
+     406         100 TO 114
+     114         115 TO 129
+      11         130 TO 144
+       7         145 TO 9999: 145 +
+  -------
+    2116
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     280
+TOTAL =========>    2396      MISSING(-7)    9155
+ 
+Min:             20        Max:            160        Mean:               86.85
+ 
+Lead In: C08004.00[Default]
+Default Next Question: C08006.00
+--------------------------------------------------------------------------------
+C09934.00    [MOTOZ1990]                                    Survey Year: 1990
+  PRIMARY VARIABLE
+
+             MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE 90 INT
+ 
+      13           0 TO 64
+      18          65 TO 69
+     192          70 TO 84
+     515          85 TO 99
+     564         100 TO 114
+     263         115 TO 129
+      34         130 TO 144
+  -------
+    1599
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     162
+TOTAL =========>    1761      MISSING(-7)    9790
+ 
+Min:              0        Max:            141        Mean:              100.36
+ 
+Lead In: C09933.00[Default]
+Default Next Question: C09935.00
+--------------------------------------------------------------------------------
+C09988.00    [MATHZ1990]                                    Survey Year: 1990
+  PRIMARY VARIABLE
+
+             PIAT MATH:  TOTAL STANDARD SCORE
+ 
+PIAT MATH:  TOTAL STANDARD SCORE  90 INT
+ 
+      79          65 TO 69
+     437          70 TO 84
+    1309          85 TO 99
+    1188         100 TO 114
+     272         115 TO 129
+      30         130 TO 144
+  -------
+    3315
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     289
+TOTAL =========>    3604      MISSING(-7)    7947
+ 
+Min:             65        Max:            135        Mean:               97.46
+ 
+Lead In: C09987.00[Default]
+Default Next Question: C09989.00
+--------------------------------------------------------------------------------
+C09991.00    [RECOGZ1990]                                   Survey Year: 1990
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION:  TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION:  TOTAL STANDARD SCORE  90 INT
+ 
+      67          65 TO 69
+     342          70 TO 84
+    1023          85 TO 99
+    1262         100 TO 114
+     486         115 TO 129
+      87         130 TO 144
+  -------
+    3267
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     340
+TOTAL =========>    3607      MISSING(-7)    7944
+ 
+Min:             65        Max:            135        Mean:               101.4
+ 
+Lead In: C09990.00[Default]
+Default Next Question: C09992.00
+--------------------------------------------------------------------------------
+C09994.00    [COMPZ1990]                                    Survey Year: 1990
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION:  TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION:  TOTAL STANDARD SCORE  90 INT
+ 
+      74          65 TO 69
+     310          70 TO 84
+     860          85 TO 99
+     989         100 TO 114
+     391         115 TO 129
+      44         130 TO 144
+  -------
+    2668
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     401
+TOTAL =========>    3069      MISSING(-7)    8482
+ 
+Min:             65        Max:            135        Mean:               100.6
+ 
+Lead In: C09993.00[Default]
+Default Next Question: C09996.00
+--------------------------------------------------------------------------------
+C09997.00    [PPVTZ1990]                                    Survey Year: 1990
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT):  TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT):  TOTAL STANDARD SCORE  90
+INT
+ 
+     167           0 TO 64
+      56          65 TO 69
+     260          70 TO 84
+     390          85 TO 99
+     220         100 TO 114
+      45         115 TO 129
+      15         130 TO 144
+       2         145 TO 9999: 145 +
+  -------
+    1155
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     196
+TOTAL =========>    1351      MISSING(-7)   10200
+ 
+Min:              0        Max:            156        Mean:               85.83
+ 
+Lead In: C09996.00[Default]
+Default Next Question: C09998.00
+--------------------------------------------------------------------------------
+C11937.00    [MOTOZ1992]                                    Survey Year: 1992
+  PRIMARY VARIABLE
+
+             MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE  92 INT
+ 
+       8           0 TO 64
+      19          65 TO 69
+     175          70 TO 84
+     505          85 TO 99
+     540         100 TO 114
+     209         115 TO 129
+      36         130 TO 144
+  -------
+    1492
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     150
+TOTAL =========>    1642      MISSING(-7)    9909
+ 
+Min:              0        Max:            142        Mean:              100.16
+ 
+Lead In: C11936.00[Default]
+Default Next Question: C11938.00
+--------------------------------------------------------------------------------
+C11988.00    [MATHZ1992]                                    Survey Year: 1992
+  PRIMARY VARIABLE
+
+             PIAT MATH: TOTAL STANDARD SCORE
+ 
+PIAT MATH: TOTAL STANDARD SCORE  92 INT
+ 
+     110          65 TO 69
+     494          70 TO 84
+    1571          85 TO 99
+    1373         100 TO 114
+     385         115 TO 129
+      37         130 TO 144
+  -------
+    3970
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     407
+TOTAL =========>    4377      MISSING(-7)    7174
+ 
+Min:             65        Max:            135        Mean:               97.91
+ 
+Lead In: C11987.00[Default]
+Default Next Question: C11989.00
+--------------------------------------------------------------------------------
+C11991.00    [RECOGZ1992]                                   Survey Year: 1992
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION: TOTAL STANDARD SCORE  92 INT
+ 
+      92          65 TO 69
+     394          70 TO 84
+    1146          85 TO 99
+    1540         100 TO 114
+     628         115 TO 129
+     114         130 TO 144
+  -------
+    3914
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     466
+TOTAL =========>    4380      MISSING(-7)    7171
+ 
+Min:             65        Max:            135        Mean:              101.98
+ 
+Lead In: C11990.00[Default]
+Default Next Question: C11992.00
+--------------------------------------------------------------------------------
+C11994.00    [COMPZ1992]                                    Survey Year: 1992
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION: TOTAL STANDARD SCORE  92 INT
+ 
+      86          65 TO 69
+     374          70 TO 84
+    1071          85 TO 99
+    1290         100 TO 114
+     455         115 TO 129
+      41         130 TO 144
+  -------
+    3317
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     629
+TOTAL =========>    3946      MISSING(-7)    7605
+ 
+Min:             65        Max:            135        Mean:              100.26
+ 
+Lead In: C11993.00[Default]
+Default Next Question: C11996.00
+--------------------------------------------------------------------------------
+C11997.00    [PPVTZ1992]                                    Survey Year: 1992
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL STANDARD SCORE  92 
+INT
+ 
+     374           0 TO 64
+     222          65 TO 69
+    1230          70 TO 84
+    1519          85 TO 99
+    1019         100 TO 114
+     327         115 TO 129
+      51         130 TO 144
+      16         145 TO 9999: 145 +
+  -------
+    4758
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     544
+TOTAL =========>    5302      MISSING(-7)    6249
+ 
+Min:             20        Max:            160        Mean:                89.8
+ 
+Lead In: C11996.00[Default]
+Default Next Question: C11998.00
+--------------------------------------------------------------------------------
+C15015.00    [MOTOZ1994]                                    Survey Year: 1994
+  PRIMARY VARIABLE
+
+             MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE  94 INT
+ 
+       8           0 TO 64
+      11          65 TO 69
+     150          70 TO 84
+     410          85 TO 99
+     441         100 TO 114
+     203         115 TO 129
+      24         130 TO 144
+  -------
+    1247
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     148
+TOTAL =========>    1395      MISSING(-7)   10156
+ 
+Min:              0        Max:            142        Mean:               100.3
+ 
+Lead In: C15014.00[Default]
+Default Next Question: C15016.00
+--------------------------------------------------------------------------------
+C15078.00    [MATHZ1994]                                    Survey Year: 1994
+  PRIMARY VARIABLE
+
+             PIAT MATH: TOTAL STANDARD SCORE
+ 
+PIAT MATH: TOTAL STANDARD SCORE  94 INT
+ 
+     113          65 TO 69
+     445          70 TO 84
+    1431          85 TO 99
+    1493         100 TO 114
+     411         115 TO 129
+      51         130 TO 144
+  -------
+    3944
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     361
+TOTAL =========>    4305      MISSING(-7)    7246
+ 
+Min:             65        Max:            135        Mean:               98.81
+ 
+Lead In: C15077.00[Default]
+Default Next Question: C15079.00
+--------------------------------------------------------------------------------
+C15081.00    [RECOGZ1994]                                   Survey Year: 1994
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION: TOTAL STANDARD SCORE  94 INT
+ 
+      88          65 TO 69
+     378          70 TO 84
+    1174          85 TO 99
+    1458         100 TO 114
+     650         115 TO 129
+     185         130 TO 144
+  -------
+    3933
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     373
+TOTAL =========>    4306      MISSING(-7)    7245
+ 
+Min:             65        Max:            135        Mean:              102.41
+ 
+Lead In: C15080.00[Default]
+Default Next Question: C15082.00
+--------------------------------------------------------------------------------
+C15084.00    [COMPZ1994]                                    Survey Year: 1994
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION: TOTAL STANDARD SCORE  94 INT
+ 
+      92          65 TO 69
+     396          70 TO 84
+    1202          85 TO 99
+    1232         100 TO 114
+     404         115 TO 129
+      23         130 TO 144
+  -------
+    3349
+ 
+Refusal(-1)           24
+Don't Know(-2)         0
+Invalid Skip(-3)     420
+TOTAL =========>    3793      MISSING(-7)    7758
+ 
+Min:             65        Max:            135        Mean:               99.16
+ 
+Lead In: C15083.00[Default]
+Default Next Question: C15086.00
+--------------------------------------------------------------------------------
+C15087.00    [PPVTZ1994]                                    Survey Year: 1994
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL STANDARD SCORE  94 
+INT
+ 
+     197           0 TO 64
+      64          65 TO 69
+     427          70 TO 84
+     577          85 TO 99
+     439         100 TO 114
+      91         115 TO 129
+      28         130 TO 144
+       2         145 TO 9999: 145 +
+  -------
+    1825
+ 
+Refusal(-1)            8
+Don't Know(-2)         0
+Invalid Skip(-3)     308
+TOTAL =========>    2141      MISSING(-7)    9410
+ 
+Min:              0        Max:            160        Mean:               88.99
+ 
+Lead In: C15086.00[Default]
+Default Next Question: C15088.00
+--------------------------------------------------------------------------------
+C15584.00    [MOTOZ1996]                                    Survey Year: 1996
+  PRIMARY VARIABLE
+
+             MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+      22           0 TO 69
+     123          70 TO 84
+     318          85 TO 99
+     320         100 TO 114
+     157         115 TO 129
+      20         130 TO 999999: 130 +
+  -------
+     960
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     109
+TOTAL =========>    1069      MISSING(-7)   10482
+ 
+Min:              0        Max:            142        Mean:                99.7
+ 
+Lead In: C15583.00[Default]
+Default Next Question: C15585.00
+--------------------------------------------------------------------------------
+C15647.00    [MATHZ1996]                                    Survey Year: 1996
+  PRIMARY VARIABLE
+
+             PIAT MATH: TOTAL STANDARD SCORE
+ 
+PIAT MATH: TOTAL STANDARD SCORE
+ 
+      79           0 TO 69
+     384          70 TO 84
+    1221          85 TO 99
+    1421         100 TO 114
+     499         115 TO 129
+      75         130 TO 999999: 130 +
+  -------
+    3679
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     368
+TOTAL =========>    4047      MISSING(-7)    7504
+ 
+Min:             65        Max:            135        Mean:              100.64
+ 
+Lead In: C15646.00[Default]
+Default Next Question: C15648.00
+--------------------------------------------------------------------------------
+C15650.00    [RECOGZ1996]                                   Survey Year: 1996
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+      86           0 TO 69
+     307          70 TO 84
+    1009          85 TO 99
+    1418         100 TO 114
+     661         115 TO 129
+     188         130 TO 999999: 130 +
+  -------
+    3669
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     378
+TOTAL =========>    4047      MISSING(-7)    7504
+ 
+Min:             65        Max:            135        Mean:              103.71
+ 
+Lead In: C15649.00[Default]
+Default Next Question: C15651.00
+--------------------------------------------------------------------------------
+C15653.00    [COMPZ1996]                                    Survey Year: 1996
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+      66           0 TO 69
+     302          70 TO 84
+    1029          85 TO 99
+    1155         100 TO 114
+     403         115 TO 129
+      34         130 TO 999999: 130 +
+  -------
+    2989
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     364
+TOTAL =========>    3353      MISSING(-7)    8198
+ 
+Min:             65        Max:            135        Mean:              100.25
+ 
+Lead In: C15652.00[Default]
+Default Next Question: C15655.00
+--------------------------------------------------------------------------------
+C15656.00    [PPVTZ1996]                                    Survey Year: 1996
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL STANDARD SCORE
+ 
+     293           0 TO 69
+     511          70 TO 84
+     764          85 TO 99
+     627         100 TO 114
+     211         115 TO 129
+      46         130 TO 999999: 130 +
+  -------
+    2452
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     303
+TOTAL =========>    2755      MISSING(-7)    8796
+ 
+Min:             20        Max:            160        Mean:               91.88
+ 
+Lead In: C15655.00[Default]
+Default Next Question: C15657.00
+--------------------------------------------------------------------------------
+C17941.00    [MOTOZ1998]                                    Survey Year: 1998
+  PRIMARY VARIABLE
+
+             MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+      17           0 TO 69
+      83          70 TO 84
+     248          85 TO 99
+     239         100 TO 114
+     118         115 TO 129
+      11         130 TO 999999
+  -------
+     716
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     108
+TOTAL =========>     824      MISSING(-7)   10727
+ 
+Min:              0        Max:            139        Mean:               99.65
+ 
+Lead In: C17940.00[Default]
+Default Next Question: C17942.00
+--------------------------------------------------------------------------------
+C18001.00    [MATHZ1998]                                    Survey Year: 1998
+  PRIMARY VARIABLE
+
+             PIAT MATH: TOTAL STANDARD SCORE
+ 
+PIAT MATH: TOTAL STANDARD SCORE
+ 
+     102           0 TO 69
+     309          70 TO 84
+    1098          85 TO 99
+    1323         100 TO 114
+     482         115 TO 129
+      73         130 TO 999999
+  -------
+    3387
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     440
+TOTAL =========>    3827      MISSING(-7)    7724
+ 
+Min:             65        Max:            135        Mean:              100.95
+ 
+Lead In: C18000.00[Default]
+Default Next Question: C18002.00
+--------------------------------------------------------------------------------
+C18004.00    [RECOGZ1998]                                   Survey Year: 1998
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+      83           0 TO 69
+     273          70 TO 84
+     868          85 TO 99
+    1323         100 TO 114
+     645         115 TO 129
+     194         130 TO 999999
+  -------
+    3386
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     441
+TOTAL =========>    3827      MISSING(-7)    7724
+ 
+Min:             65        Max:            135        Mean:              104.18
+ 
+Lead In: C18003.00[Default]
+Default Next Question: C18005.00
+--------------------------------------------------------------------------------
+C18007.00    [COMPZ1998]                                    Survey Year: 1998
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+      96           0 TO 69
+     307          70 TO 84
+     918          85 TO 99
+    1192         100 TO 114
+     391         115 TO 129
+      34         130 TO 999999
+  -------
+    2938
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     417
+TOTAL =========>    3355      MISSING(-7)    8196
+ 
+Min:             65        Max:            135        Mean:              100.38
+ 
+Lead In: C18006.00[Default]
+Default Next Question: C18009.00
+--------------------------------------------------------------------------------
+C18010.00    [PPVTZ1998]                                    Survey Year: 1998
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL STANDARD SCORE
+ 
+     168           0 TO 69
+     225          70 TO 84
+     420          85 TO 99
+     295         100 TO 114
+     130         115 TO 129
+      33         130 TO 999999
+  -------
+    1271
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     208
+TOTAL =========>    1479      MISSING(-7)   10072
+ 
+Min:             20        Max:            152        Mean:               91.92
+ 
+Lead In: C18009.00[Default]
+Default Next Question: C18011.00
+--------------------------------------------------------------------------------
+C25034.00    [MOTOZ2000]                                    Survey Year: 2000
+  PRIMARY VARIABLE
+
+             MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+       5           0 TO 69
+      57          70 TO 84
+     200          85 TO 99
+     178         100 TO 114
+      69         115 TO 129
+       8         130 TO 999999: 130 +
+  -------
+     517
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      23
+TOTAL =========>     540      MISSING(-7)   11011
+ 
+Min:              0        Max:            139        Mean:               99.54
+ 
+Lead In: C25033.00[Default]
+Default Next Question: C25035.00
+--------------------------------------------------------------------------------
+C25037.00    [MATHZ2000]                                    Survey Year: 2000
+  PRIMARY VARIABLE
+
+             PIAT MATH: TOTAL STANDARD SCORE
+ 
+PIAT MATH: TOTAL STANDARD SCORE
+ 
+      68           0 TO 69
+     203          70 TO 84
+     700          85 TO 99
+     969         100 TO 114
+     436         115 TO 129
+      86         130 TO 999999: 130 +
+  -------
+    2462
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     225
+TOTAL =========>    2687      MISSING(-7)    8864
+ 
+Min:             65        Max:            135        Mean:               102.7
+ 
+Lead In: C25036.00[Default]
+Default Next Question: C25038.00
+--------------------------------------------------------------------------------
+C25039.00    [RECOGZ2000]                                   Survey Year: 2000
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+      53           0 TO 69
+     169          70 TO 84
+     606          85 TO 99
+     898         100 TO 114
+     563         115 TO 129
+     175         130 TO 999999: 130 +
+  -------
+    2464
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     223
+TOTAL =========>    2687      MISSING(-7)    8864
+ 
+Min:             65        Max:            135        Mean:              105.81
+ 
+Lead In: C25038.00[Default]
+Default Next Question: C25040.00
+--------------------------------------------------------------------------------
+C25043.00    [COMPZ2000]                                    Survey Year: 2000
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+      69           0 TO 69
+     205          70 TO 84
+     657          85 TO 99
+     832         100 TO 114
+     393         115 TO 129
+      35         130 TO 999999: 130 +
+  -------
+    2191
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     218
+TOTAL =========>    2409      MISSING(-7)    9142
+ 
+Min:             65        Max:            135        Mean:              101.57
+ 
+Lead In: C25042.00[Default]
+Default Next Question: C25044.00
+--------------------------------------------------------------------------------
+C25046.00    [PPVTZ2000]                                    Survey Year: 2000
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL STANDARD SCORE
+ 
+      91           0 TO 69
+     138          70 TO 84
+     303          85 TO 99
+     268         100 TO 114
+     107         115 TO 129
+      37         130 TO 999999: 130 +
+  -------
+     944
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      88
+TOTAL =========>    1032      MISSING(-7)   10519
+ 
+Min:             20        Max:            157        Mean:               95.49
+ 
+Lead In: C25045.00[Default]
+Default Next Question: C25047.00
+--------------------------------------------------------------------------------
+C25319.00    [MOTOZ2002]                                    Survey Year: 2002
+  PRIMARY VARIABLE
+
+             MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+       4           0 TO 69
+      26          70 TO 84
+      77          85 TO 99
+      69         100 TO 114
+      31         115 TO 129
+       3         130 TO 999999: 130 +
+  -------
+     210
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)       9
+TOTAL =========>     219      MISSING(-7)   11332
+ 
+Min:             57        Max:            131        Mean:               98.43
+ 
+Lead In: C25318.00[Default]
+Default Next Question: C25320.00
+--------------------------------------------------------------------------------
+C25322.00    [MATHZ2002]                                    Survey Year: 2002
+  PRIMARY VARIABLE
+
+             PIAT MATH: TOTAL STANDARD SCORE
+ 
+PIAT MATH: TOTAL STANDARD SCORE
+ 
+      58           0 TO 69
+     204          70 TO 84
+     648          85 TO 99
+    1004         100 TO 114
+     475         115 TO 129
+      98         130 TO 999999: 130 +
+  -------
+    2487
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     249
+TOTAL =========>    2736      MISSING(-7)    8815
+ 
+Min:             65        Max:            135        Mean:              103.66
+ 
+Lead In: C25321.00[Default]
+Default Next Question: C25323.00
+--------------------------------------------------------------------------------
+C25324.00    [RECOGZ2002]                                   Survey Year: 2002
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+      51           0 TO 69
+     161          70 TO 84
+     520          85 TO 99
+     964         100 TO 114
+     599         115 TO 129
+     196         130 TO 999999: 130 +
+  -------
+    2491
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     245
+TOTAL =========>    2736      MISSING(-7)    8815
+ 
+Min:             65        Max:            135        Mean:              106.86
+ 
+Lead In: C25323.00[Default]
+Default Next Question: C25325.00
+--------------------------------------------------------------------------------
+C25328.00    [COMPZ2002]                                    Survey Year: 2002
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+      54           0 TO 69
+     209          70 TO 84
+     700          85 TO 99
+     922         100 TO 114
+     362         115 TO 129
+      38         130 TO 999999: 130 +
+  -------
+    2285
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     267
+TOTAL =========>    2552      MISSING(-7)    8999
+ 
+Min:             19        Max:            135        Mean:              101.54
+ 
+Lead In: C25327.00[Default]
+Default Next Question: C25329.00
+--------------------------------------------------------------------------------
+C25331.00    [PPVTZ2002]                                    Survey Year: 2002
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL STANDARD SCORE
+ 
+      94           0 TO 69
+     118          70 TO 84
+     280          85 TO 99
+     243         100 TO 114
+     103         115 TO 129
+      41         130 TO 999999: 130 +
+  -------
+     879
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      93
+TOTAL =========>     972      MISSING(-7)   10579
+ 
+Min:             20        Max:            160        Mean:               95.29
+ 
+Lead In: C25330.00[Default]
+Default Next Question: C25332.00
+--------------------------------------------------------------------------------
+C28030.00    [MATHZ2004]                                    Survey Year: 2004
+  PRIMARY VARIABLE
+
+             PIAT MATH: TOTAL STANDARD SCORE
+ 
+PIAT MATH: TOTAL STANDARD SCORE
+ 
+      51           0 TO 69
+     147          70 TO 84
+     545          85 TO 99
+     751         100 TO 114
+     433         115 TO 129
+      96         130 TO 999999: 130 +
+  -------
+    2023
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     214
+TOTAL =========>    2237      MISSING(-7)    9314
+ 
+Min:             65        Max:            135        Mean:              104.34
+ 
+Lead In: C28029.00[Default]
+Default Next Question: C28031.00
+--------------------------------------------------------------------------------
+C28032.00    [RECOGZ2004]                                   Survey Year: 2004
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+      45           0 TO 69
+     109          70 TO 84
+     444          85 TO 99
+     792         100 TO 114
+     479         115 TO 129
+     170         130 TO 999999: 130 +
+  -------
+    2039
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     198
+TOTAL =========>    2237      MISSING(-7)    9314
+ 
+Min:             65        Max:            135        Mean:              106.95
+ 
+Lead In: C28031.00[Default]
+Default Next Question: C28033.00
+--------------------------------------------------------------------------------
+C28036.00    [COMPZ2004]                                    Survey Year: 2004
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+      49           0 TO 69
+     168          70 TO 84
+     576          85 TO 99
+     750         100 TO 114
+     327         115 TO 129
+      38         130 TO 999999: 130 +
+  -------
+    1908
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     201
+TOTAL =========>    2109      MISSING(-7)    9442
+ 
+Min:             22        Max:            135        Mean:              101.99
+ 
+Lead In: C28035.00[Default]
+Default Next Question: C28037.00
+--------------------------------------------------------------------------------
+C28039.00    [PPVTZ2004]                                    Survey Year: 2004
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL STANDARD SCORE
+ 
+      94           0 TO 69
+     134          70 TO 84
+     234          85 TO 99
+     215         100 TO 114
+     110         115 TO 129
+      43         130 TO 999999: 130 +
+  -------
+     830
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      97
+TOTAL =========>     927      MISSING(-7)   10624
+ 
+Min:             20        Max:            160        Mean:               94.49
+ 
+Lead In: C28038.00[Default]
+Default Next Question: C28040.00
+--------------------------------------------------------------------------------
+C31112.00    [MOTOZ2006]                                    Survey Year: 2006
+  PRIMARY VARIABLE
+
+             MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+       2           0 TO 69
+      18          70 TO 84
+      26          85 TO 99
+      19         100 TO 114
+      17         115 TO 129
+  -------
+      82
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      18
+TOTAL =========>     100      MISSING(-7)   11451
+ 
+Min:              0        Max:            123        Mean:               95.63
+ 
+Lead In: C31111.00[Default]
+Default Next Question: C31113.00
+--------------------------------------------------------------------------------
+C31115.00    [MATHZ2006]                                    Survey Year: 2006
+  PRIMARY VARIABLE
+
+             PIAT MATH: TOTAL STANDARD SCORE
+ 
+PIAT MATH: TOTAL STANDARD SCORE
+ 
+      32           0 TO 69
+     106          70 TO 84
+     388          85 TO 99
+     578         100 TO 114
+     401         115 TO 129
+     106         130 TO 999999: 130 +
+  -------
+    1611
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     220
+TOTAL =========>    1831      MISSING(-7)    9720
+ 
+Min:             65        Max:            135        Mean:              106.25
+ 
+Lead In: C31114.00[Default]
+Default Next Question: C31116.00
+--------------------------------------------------------------------------------
+C31117.00    [RECOGZ2006]                                   Survey Year: 2006
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+      23           0 TO 69
+      86          70 TO 84
+     319          85 TO 99
+     600         100 TO 114
+     439         115 TO 129
+     147         130 TO 999999: 130 +
+  -------
+    1614
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     217
+TOTAL =========>    1831      MISSING(-7)    9720
+ 
+Min:             65        Max:            135        Mean:              108.46
+ 
+Lead In: C31116.00[Default]
+Default Next Question: C31118.00
+--------------------------------------------------------------------------------
+C31121.00    [COMPZ2006]                                    Survey Year: 2006
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+      32           0 TO 69
+     141          70 TO 84
+     401          85 TO 99
+     663         100 TO 114
+     271         115 TO 129
+      19         130 TO 999999: 130 +
+  -------
+    1527
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     222
+TOTAL =========>    1749      MISSING(-7)    9802
+ 
+Min:             19        Max:            135        Mean:              102.52
+ 
+Lead In: C31120.00[Default]
+Default Next Question: C31122.00
+--------------------------------------------------------------------------------
+C31124.00    [PPVTZ2006]                                    Survey Year: 2006
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL STANDARD SCORE
+ 
+      45           0 TO 69
+      70          70 TO 84
+     150          85 TO 99
+     140         100 TO 114
+      80         115 TO 129
+      32         130 TO 999999: 130 +
+  -------
+     517
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      69
+TOTAL =========>     586      MISSING(-7)   10965
+ 
+Min:             20        Max:            160        Mean:               97.42
+ 
+Lead In: C31123.00[Default]
+Default Next Question: C31125.00
+--------------------------------------------------------------------------------
+C36149.00    [MOTOZ2008]                                    Survey Year: 2008
+  PRIMARY VARIABLE
+
+             MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE
+ 
+       2           0 TO 69
+      12          70 TO 84
+      18          85 TO 99
+       5         100 TO 114
+       4         115 TO 129
+       1         130 TO 999999: 130 +
+  -------
+      42
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)       5
+TOTAL =========>      47      MISSING(-7)   11504
+ 
+Min:             60        Max:            131        Mean:               92.31
+ 
+Lead In: C36148.00[Default]
+Default Next Question: C36150.00
+--------------------------------------------------------------------------------
+C36152.00    [MATHZ2008]                                    Survey Year: 2008
+  PRIMARY VARIABLE
+
+             PIAT MATH: TOTAL STANDARD SCORE
+ 
+PIAT MATH: TOTAL STANDARD SCORE
+ 
+      31           0 TO 69
+      54          70 TO 84
+     240          85 TO 99
+     365         100 TO 114
+     326         115 TO 129
+      78         130 TO 999999: 130 +
+  -------
+    1094
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     196
+TOTAL =========>    1290      MISSING(-7)   10261
+ 
+Min:             65        Max:            135        Mean:              107.55
+ 
+Lead In: C36151.00[Default]
+Default Next Question: C36153.00
+--------------------------------------------------------------------------------
+C36154.00    [RECOGZ2008]                                   Survey Year: 2008
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+       9           0 TO 69
+      63          70 TO 84
+     211          85 TO 99
+     407         100 TO 114
+     302         115 TO 129
+     104         130 TO 999999: 130 +
+  -------
+    1096
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     194
+TOTAL =========>    1290      MISSING(-7)   10261
+ 
+Min:             65        Max:            135        Mean:              108.98
+ 
+Lead In: C36153.00[Default]
+Default Next Question: C36155.00
+--------------------------------------------------------------------------------
+C36158.00    [COMPZ2008]                                    Survey Year: 2008
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+      28           0 TO 69
+      87          70 TO 84
+     284          85 TO 99
+     440         100 TO 114
+     198         115 TO 129
+      10         130 TO 999999: 130 +
+  -------
+    1047
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     203
+TOTAL =========>    1250      MISSING(-7)   10301
+ 
+Min:             65        Max:            135        Mean:               102.4
+ 
+Lead In: C36157.00[Default]
+Default Next Question: C36159.00
+--------------------------------------------------------------------------------
+C36161.00    [PPVTZ2008]                                    Survey Year: 2008
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL STANDARD SCORE
+ 
+      24           0 TO 69
+      39          70 TO 84
+      93          85 TO 99
+      89         100 TO 114
+      65         115 TO 129
+      31         130 TO 999999: 130 +
+  -------
+     341
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      65
+TOTAL =========>     406      MISSING(-7)   11145
+ 
+Min:             20        Max:            157        Mean:              101.69
+ 
+Lead In: C36160.00[Default]
+Default Next Question: C36162.00
+--------------------------------------------------------------------------------
+C39935.00    [MOTOZ2010]                                    Survey Year: 2010
+  PRIMARY VARIABLE
+
+             MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE-ALL CHILDREN
+ 
+MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE - ALL CHILDREN
+ 
+       1           0 TO 69
+       2          70 TO 84
+       9          85 TO 99
+       6         100 TO 114
+  -------
+      18
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)       1
+TOTAL =========>      19      MISSING(-7)   11532
+ 
+Min:              0        Max:            107        Mean:               89.94
+ 
+Lead In: C39934.00[Default]
+Default Next Question: C39936.00
+--------------------------------------------------------------------------------
+C39938.00    [MATHZ2010]                                    Survey Year: 2010
+  PRIMARY VARIABLE
+
+             PIAT MATH: TOTAL STANDARD SCORE
+ 
+PIAT MATH: TOTAL STANDARD SCORE
+ 
+      14           0 TO 69
+      45          70 TO 84
+     168          85 TO 99
+     263         100 TO 114
+     181         115 TO 129
+      61         130 TO 999999: 130 +
+  -------
+     732
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     134
+TOTAL =========>     866      MISSING(-7)   10685
+ 
+Min:             65        Max:            135        Mean:               107.3
+ 
+Lead In: C39937.00[Default]
+Default Next Question: C39939.00
+--------------------------------------------------------------------------------
+C39940.00    [RECOGZ2010]                                   Survey Year: 2010
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+       9           0 TO 69
+      42          70 TO 84
+     122          85 TO 99
+     297         100 TO 114
+     206         115 TO 129
+      54         130 TO 999999: 130 +
+  -------
+     730
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     136
+TOTAL =========>     866      MISSING(-7)   10685
+ 
+Min:             65        Max:            135        Mean:              108.33
+ 
+Lead In: C39939.00[Default]
+Default Next Question: C39941.00
+--------------------------------------------------------------------------------
+C39944.00    [COMPZ2010]                                    Survey Year: 2010
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+      17           0 TO 69
+      62          70 TO 84
+     198          85 TO 99
+     290         100 TO 114
+     119         115 TO 129
+       9         130 TO 999999: 130 +
+  -------
+     695
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)     147
+TOTAL =========>     842      MISSING(-7)   10709
+ 
+Min:             65        Max:            135        Mean:              101.94
+ 
+Lead In: C39943.00[Default]
+Default Next Question: C39945.00
+--------------------------------------------------------------------------------
+C39947.00    [PPVTZ2010]                                    Survey Year: 2010
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL STANDARD SCORE
+ 
+      17           0 TO 69
+      29          70 TO 84
+      61          85 TO 99
+      74         100 TO 114
+      32         115 TO 129
+      11         130 TO 999999: 130 +
+  -------
+     224
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      52
+TOTAL =========>     276      MISSING(-7)   11275
+ 
+Min:             20        Max:            151        Mean:               98.82
+ 
+Lead In: C39946.00[Default]
+Default Next Question: C39948.00
+--------------------------------------------------------------------------------
+C55375.00    [MOTOZ2012]                                    Survey Year: 2012
+  PRIMARY VARIABLE
+
+             MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE-ALL CHILDREN
+ 
+MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE - ALL CHILDREN
+ 
+       2          70 TO 84
+       3          85 TO 99
+  -------
+       5
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+TOTAL =========>       5      MISSING(-7)   11546
+ 
+Min:             72        Max:             98        Mean:                86.2
+ 
+Lead In: C55374.00[Default]
+Default Next Question: C55376.00
+--------------------------------------------------------------------------------
+C55378.00    [MATHZ2012]                                    Survey Year: 2012
+  PRIMARY VARIABLE
+
+             PIAT MATH: TOTAL STANDARD SCORE
+ 
+PIAT MATH: TOTAL STANDARD SCORE
+ 
+      18           0 TO 69
+      29          70 TO 84
+     100          85 TO 99
+     142         100 TO 114
+     110         115 TO 129
+      32         130 TO 999999: 130 +
+  -------
+     431
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      76
+TOTAL =========>     507      MISSING(-7)   11044
+ 
+Min:             65        Max:            135        Mean:              106.01
+ 
+Lead In: C55377.00[Default]
+Default Next Question: C55379.00
+--------------------------------------------------------------------------------
+C55380.00    [RECOGZ2012]                                   Survey Year: 2012
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+       7           0 TO 69
+      30          70 TO 84
+      80          85 TO 99
+     189         100 TO 114
+      98         115 TO 129
+      27         130 TO 999999: 130 +
+  -------
+     431
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      76
+TOTAL =========>     507      MISSING(-7)   11044
+ 
+Min:             65        Max:            135        Mean:              106.81
+ 
+Lead In: C55379.00[Default]
+Default Next Question: C55381.00
+--------------------------------------------------------------------------------
+C55384.00    [COMPZ2012]                                    Survey Year: 2012
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+      14           0 TO 69
+      37          70 TO 84
+     139          85 TO 99
+     164         100 TO 114
+      67         115 TO 129
+       3         130 TO 999999: 130 +
+  -------
+     424
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      77
+TOTAL =========>     501      MISSING(-7)   11050
+ 
+Min:             65        Max:            135        Mean:              100.45
+ 
+Lead In: C55383.00[Default]
+Default Next Question: C55385.00
+--------------------------------------------------------------------------------
+C55387.00    [PPVTZ2012]                                    Survey Year: 2012
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL STANDARD SCORE
+ 
+       9           0 TO 69
+       4          70 TO 84
+      32          85 TO 99
+      25         100 TO 114
+      23         115 TO 129
+      11         130 TO 999999: 130 +
+  -------
+     104
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      23
+TOTAL =========>     127      MISSING(-7)   11424
+ 
+Min:             20        Max:            158        Mean:              102.78
+ 
+Lead In: C55386.00[Default]
+Default Next Question: C55388.00
+--------------------------------------------------------------------------------
+C58133.00    [MOTOZ2014]                                    Survey Year: 2014
+  PRIMARY VARIABLE
+
+             MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE-ALL CHILDREN
+ 
+MOTOR & SOCIAL DEVELOPMENT: STANDARD SCORE - ALL CHILDREN
+ 
+       2          70 TO 84
+  -------
+       2
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+TOTAL =========>       2      MISSING(-7)   11549
+ 
+Min:             80        Max:             80        Mean:                  80
+ 
+Lead In: C58132.00[Default]
+Default Next Question: C58134.00
+--------------------------------------------------------------------------------
+C58136.00    [MATHZ2014]                                    Survey Year: 2014
+  PRIMARY VARIABLE
+
+             PIAT MATH: TOTAL STANDARD SCORE
+ 
+PIAT MATH: TOTAL STANDARD SCORE
+ 
+      10           0 TO 69
+      15          70 TO 84
+      58          85 TO 99
+      59         100 TO 114
+      55         115 TO 129
+      15         130 TO 999999: 130 +
+  -------
+     212
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      60
+TOTAL =========>     272      MISSING(-7)   11279
+ 
+Min:             65        Max:            135        Mean:                 105
+ 
+Lead In: C58135.00[Default]
+Default Next Question: C58137.00
+--------------------------------------------------------------------------------
+C58138.00    [RECOGZ2014]                                   Survey Year: 2014
+  PRIMARY VARIABLE
+
+             PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+PIAT READING RECOGNITION: TOTAL STANDARD SCORE
+ 
+       3           0 TO 69
+      15          70 TO 84
+      40          85 TO 99
+      82         100 TO 114
+      57         115 TO 129
+      15         130 TO 999999: 130 +
+  -------
+     212
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      60
+TOTAL =========>     272      MISSING(-7)   11279
+ 
+Min:             65        Max:            135        Mean:              107.64
+ 
+Lead In: C58137.00[Default]
+Default Next Question: C58139.00
+--------------------------------------------------------------------------------
+C58142.00    [COMPZ2014]                                    Survey Year: 2014
+  PRIMARY VARIABLE
+
+             PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+PIAT READING COMPREHENSION: TOTAL STANDARD SCORE
+ 
+       4           0 TO 69
+      23          70 TO 84
+      70          85 TO 99
+      85         100 TO 114
+      26         115 TO 129
+       2         130 TO 999999: 130 +
+  -------
+     210
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)      61
+TOTAL =========>     271      MISSING(-7)   11280
+ 
+Min:             65        Max:            135        Mean:              100.01
+ 
+Lead In: C58141.00[Default]
+Default Next Question: C58143.00
+--------------------------------------------------------------------------------
+C58145.00    [PPVTZ2014]                                    Survey Year: 2014
+  PRIMARY VARIABLE
+
+             PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL 
+             STANDARD SCORE
+ 
+PEABODY PICTURE VOCABULARY TEST-REVISED FORM L (PPVT): TOTAL STANDARD SCORE
+ 
+       3           0 TO 69
+       3          70 TO 84
+      12          85 TO 99
+       9         100 TO 114
+      10         115 TO 129
+       2         130 TO 999999: 130 +
+  -------
+      39
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+Invalid Skip(-3)       8
+TOTAL =========>      47      MISSING(-7)   11504
+ 
+Min:             62        Max:            144        Mean:              102.95
+ 
+Lead In: C58144.00[Default]
+Default Next Question: C58146.00
+--------------------------------------------------------------------------------
+Y22670.00    [VERSION_R29]                                  Survey Year: XRND
+  PRIMARY VARIABLE
+
+             VERSION_R29 CHILD/YOUNG ADULT
+ 
+This variable identifies the release version of the current NLSY79 Child/Young 
+Adult data set, This information allows User Services to identify the release 
+version used by a researcher who is asking a question and to access past 
+versions of the data if necessary.
+ 
+   11551         532
+  -------
+   11551
+ 
+Refusal(-1)            0
+Don't Know(-2)         0
+TOTAL =========>   11551      MISSING(-7)       0
+ 
+Min:            532        Max:            532        Mean:                 532
+ 
+Lead In: Y12053.00[Default]
+Default Next Question: Y12054.00
