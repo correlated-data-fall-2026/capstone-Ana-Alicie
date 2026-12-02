@@ -10,7 +10,13 @@ nlsy_longer <- nlsy %>%
   pivot_longer(cols = 9:82, names_to = 'vars') %>%
   separate(vars,sep="_",into=c('var','year')) %>%
   mutate(var = str_replace(var,'[0-9]{4}','')) %>% 
-  pivot_wider(names_from = 'var',values_from='value')
+  pivot_wider(names_from = 'var',values_from='value') %>%
+  mutate(year = as.numeric(year)) %>%
+  mutate(age = year - CYRB_XRND) %>%
+  mutate(MATHZ = if_else(MATHZ == 0, NA, MATHZ)) %>%
+  mutate(RECOGZ = if_else(RECOGZ == 0, NA, RECOGZ)) %>%
+  mutate(COMPZ = if_else(COMPZ == 0, NA, COMPZ)) %>%
+  mutate(PPVTZ = if_else(PPVTZ == 0, NA, PPVTZ))
 
 
 nlsy_longer %>% head()  

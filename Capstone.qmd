@@ -14,6 +14,35 @@ Quarto enables you to weave together content and executable code into a finished
 source("cleaning.R")
 library(tidyverse)
 library(tidyr)
+library(lme4)
+
+
+# Do you have child age? If not, get it.
+
+nlsy_longer %>% head()
+
+
+nlsy_longer %>%
+  ggplot(aes(x = year, y = MATHZ, group = CPUBID_XRND)) + geom_line()
+
+nlsy_longer %>%
+  ggplot(aes(x = age, y = MATHZ, group = CPUBID_XRND)) + geom_line() + xlim(3,20)
+
+# MATHZ: 1 outlier at 0! 
+# 9232 subjects with some math scores
+nlsy_longer %>%
+  filter(!is.na(MATHZ)) %>%
+  count(CPUBID_XRND) %>% 
+  count(n)
+
+nlsy_longer %>%
+  ggplot(aes(x = age, y = MATHZ, group = CPUBID_XRND)) + geom_line() + xlim(3,20)
+nlsy_longer %>%
+  ggplot(aes(x = age, y = RECOGZ, group = CPUBID_XRND)) + geom_line()+ xlim(3,20)
+nlsy_longer %>%
+  ggplot(aes(x = age, y = COMPZ, group = CPUBID_XRND)) + geom_line()+ xlim(3,20)
+nlsy_longer %>%
+  ggplot(aes(x = age, y = PPVTZ, group = CPUBID_XRND)) + geom_line()+ xlim(3,20)
 
 ```
 
