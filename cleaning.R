@@ -18,5 +18,10 @@ nlsy_longer <- nlsy %>%
   mutate(COMPZ = if_else(COMPZ == 0, NA, COMPZ)) %>%
   mutate(PPVTZ = if_else(PPVTZ == 0, NA, PPVTZ))
 
+nlsy_longer <- nlsy_longer %>%
+  mutate(PST0002_XRND = if_else(PST0002_XRND < 18, NA, PST0002_XRND),
+         GA_cat = factor(if_else(PST0002_XRND < 37, "Preterm", "At term"),
+                         levels = c("At term", "Preterm")))
 
-nlsy_longer %>% head()  
+
+view(nlsy_longer)
