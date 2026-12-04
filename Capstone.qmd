@@ -14,71 +14,60 @@ Quarto enables you to weave together content and executable code into a finished
 source("cleaning.R")
 library(tidyverse)
 library(tidyr)
-library(lme4)
-
-
-# Do you have child age? If not, get it.
-
-nlsy_longer %>% head()
-
+#library(lme4)
+#library(geeM)
 
 nlsy_longer %>%
-  ggplot(aes(x = year, y = MATHZ, group = CPUBID_XRND)) + geom_line()
-
+  ggplot(aes(x = age, y = MATHZ, group = CPUBID_XRND)) + geom_line() + xlim(3,20) + ylim(0,150)
 nlsy_longer %>%
-  ggplot(aes(x = age, y = MATHZ, group = CPUBID_XRND)) + geom_line() + xlim(3,20)
-
-# MATHZ: 1 outlier at 0! 
-# 9232 subjects with some math scores
+  ggplot(aes(x = age, y = RECOGZ, group = CPUBID_XRND)) + geom_line()+ xlim(3,20) + ylim(0,150)
 nlsy_longer %>%
-  filter(!is.na(MATHZ)) %>%
-  count(CPUBID_XRND) %>% 
-  count(n)
-
+  ggplot(aes(x = age, y = COMPZ, group = CPUBID_XRND)) + geom_line() + xlim(3,20) + ylim(0,150)
 nlsy_longer %>%
-  ggplot(aes(x = age, y = MATHZ, group = CPUBID_XRND)) + geom_line() + xlim(3,20)
-nlsy_longer %>%
-  ggplot(aes(x = age, y = RECOGZ, group = CPUBID_XRND)) + geom_line()+ xlim(3,20)
-nlsy_longer %>%
-  ggplot(aes(x = age, y = COMPZ, group = CPUBID_XRND)) + geom_line()+ xlim(3,20)
-nlsy_longer %>%
-  ggplot(aes(x = age, y = PPVTZ, group = CPUBID_XRND)) + geom_line()+ xlim(3,20)
+  ggplot(aes(x = age, y = PPVTZ, group = CPUBID_XRND)) + geom_line() + xlim(3,20) + ylim(0,150)
 
 ```
 
 ```{r}
-
 nlsy_longer |> 
   filter(!is.na(MATHZ),
          PST0002_XRND > 0) |> 
-  ggplot(aes(x = age, y = MATHZ,color = GA_cat))+
-  geom_line(aes (group = CPUBID_XRND), alpha =0.05 )+
-  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) 
+  ggplot(aes(x = age, y = MATHZ, color = GA_cat)) +
+  geom_line(aes(group = CPUBID_XRND), alpha = 0.05) +
+  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
+  labs(x = "Age", y = "Age-standardized PIAT Math score", color = "Birth status") +
+  coord_cartesian(xlim = c(3, 20), ylim = c(50, 150))
 ```
 
 ```{r}
 nlsy_longer |> 
   filter(!is.na(RECOGZ),
          PST0002_XRND > 0) |> 
-  ggplot(aes(x = age, y = RECOGZ,color = GA_cat))+
-  geom_line(aes (group = CPUBID_XRND), alpha =0.05 )+
-  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) 
+  ggplot(aes(x = age, y = RECOGZ, color = GA_cat)) +
+  geom_line(aes(group = CPUBID_XRND), alpha = 0.05) +
+  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
+  labs(x = "Age", y = "Age-standardized PIAT Reading Recognition score", color = "Birth status") +
+  coord_cartesian(xlim = c(3, 20), ylim = c(50, 150))
 ```
 
 ```{r}
 nlsy_longer |> 
   filter(!is.na(COMPZ),
          PST0002_XRND > 0) |> 
-  ggplot(aes(x = age, y = COMPZ,color = GA_cat))+
-  geom_line(aes (group = CPUBID_XRND), alpha =0.05 )+
-  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) 
+  ggplot(aes(x = age, y = COMPZ, color = GA_cat)) +
+  geom_line(aes(group = CPUBID_XRND), alpha = 0.05) +
+  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
+  labs(x = "Age", y = "Age-standardized PIAT Reading Comprehension score", color = "Birth status") +
+  coord_cartesian(xlim = c(3, 20), ylim = c(0, 150))
 ```
 
 ```{r}
 nlsy_longer |> 
   filter(!is.na(PPVTZ),
          PST0002_XRND > 0) |> 
-  ggplot(aes(x = age, y = PPVTZ,color = GA_cat))+
-  geom_line(aes (group = CPUBID_XRND), alpha =0.05 )+
-  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) 
+  ggplot(aes(x = age, y = PPVTZ, color = GA_cat)) +
+  geom_line(aes(group = CPUBID_XRND), alpha = 0.05) +
+  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
+  labs(x = "Age", y = "Age-standardized PPVT Receptive Vocabulary score", color = "Birth status") +
+  coord_cartesian(xlim = c(3, 20), ylim = c(0, 150))
 ```
