@@ -46,5 +46,39 @@ nlsy_longer %>%
 
 ```
 
+```{r}
 
+nlsy_longer |> 
+  filter(!is.na(MATHZ),
+         PST0002_XRND > 0) |> 
+  ggplot(aes(x = age, y = MATHZ,color = GA_cat))+
+  geom_line(aes (group = CPUBID_XRND), alpha =0.05 )+
+  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) 
+```
 
+```{r}
+nlsy_longer |> 
+  filter(!is.na(RECOGZ),
+         PST0002_XRND > 0) |> 
+  ggplot(aes(x = age, y = RECOGZ,color = GA_cat))+
+  geom_line(aes (group = CPUBID_XRND), alpha =0.05 )+
+  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) 
+```
+
+```{r}
+nlsy_longer |> 
+  filter(!is.na(COMPZ),
+         PST0002_XRND > 0) |> 
+  ggplot(aes(x = age, y = COMPZ,color = GA_cat))+
+  geom_line(aes (group = CPUBID_XRND), alpha =0.05 )+
+  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) 
+```
+
+```{r}
+nlsy_longer |> 
+  filter(!is.na(PPVTZ),
+         PST0002_XRND > 0) |> 
+  ggplot(aes(x = age, y = PPVTZ,color = GA_cat))+
+  geom_line(aes (group = CPUBID_XRND), alpha =0.05 )+
+  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) 
+```
