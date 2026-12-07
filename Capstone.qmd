@@ -71,3 +71,116 @@ nlsy_longer |>
   labs(x = "Age", y = "Age-standardized PPVT Receptive Vocabulary score", color = "Birth status") +
   coord_cartesian(xlim = c(3, 20), ylim = c(0, 150))
 ```
+
+```{r}
+
+library(geeM) # for GEE
+library(kableExtra) # for the table
+#data for math
+math_data <- nlsy_longer %>% 
+  drop_na(MATHZ, GA_cat, age, CSEX_XRND, HGCREV1986_1986, MAGEBIR_XRND)%>%
+  as.data.frame()
+  
+#possible corstrs
+math_model_unst <- math_data %>% 
+  geem(MATHZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'unstructured')
+
+summary(math_model_unst) 
+
+math_model_indep <- math_data %>% 
+  geem(MATHZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'independence')
+
+summary(math_model_indep) 
+
+math_model_ar1 <- math_data %>% 
+  geem(MATHZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'ar1')
+
+summary(math_model_ar1) 
+
+math_model_exch <- math_data %>% 
+  geem(MATHZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'exchangeable')
+
+summary(math_model_exch) 
+```
+
+```{r}
+#data for math
+recog_data <- nlsy_longer %>% 
+  drop_na(RECOGZ, GA_cat, age, CSEX_XRND, HGCREV1986_1986, MAGEBIR_XRND)%>%
+  as.data.frame()
+  
+#possible corstrs
+recog_model_unst <- recog_data %>% 
+  geem(RECOGZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'unstructured')
+
+summary(recog_model_unst) 
+
+recog_model_indep <- recog_data %>% 
+  geem(RECOGZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'independence')
+
+summary(recog_model_indep) 
+
+recog_model_ar1 <- recog_data %>% 
+  geem(RECOGZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'ar1')
+
+summary(recog_model_ar1) 
+
+recog_model_exch <- recog_data %>% 
+  geem(RECOGZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'exchangeable')
+
+summary(recog_model_exch) 
+```
+
+
+
+
+
+
+```{r}
+#code for my last long mp
+#for residual
+reasoning_data %>% 
+  drop_na(Reasoning, Years, BOOSTER, AgeAtBaseline, GENDER, ReasoningBase) %>%
+  mutate(Pred = as.vector(model.matrix(~ Years * BOOSTER + AgeAtBaseline + GENDER  + ReasoningBase,
+                                       data = .) %*% reasoning_model$beta),
+         Resid = Reasoning - Pred) %>% 
+  ggplot(aes(x = Pred, y = Resid)) + 
+  geom_point(alpha = .2) + 
+  geom_hline(yintercept = 0) + 
+  geom_smooth(se = FALSE) + 
+  theme_classic() 
+```
+
+```{r}
+#code for my last long mp
+#for residual
+reasoning_data %>% 
+  drop_na(Reasoning, Years, BOOSTER, AgeAtBaseline, GENDER, ReasoningBase) %>%
+  mutate(Pred = as.vector(model.matrix(~ Years * BOOSTER + AgeAtBaseline + GENDER + ReasoningBase,
+                                       data = .) %*% reasoning_model$beta),
+         Resid = Reasoning - Pred) %>% 
+  ggplot(aes(x = Years, y = Resid)) +  
+  geom_point(alpha = .2) + 
+  geom_hline(yintercept = 0) + 
+  geom_smooth(se = FALSE) + 
+  theme_classic() 
+```
+
+```{r}
+#code from last mp
+coef_table <- data.frame ("Term" = c("Years", "Years × Booster"),
+                          "Estimate" = c(0.062, 0.564),
+                          "Robust SE" = c(0.095, 0.122),
+                          "p" = c("0.515", "< 0.001"))
+coef_table %>%
+  kbl(digits = 3) %>%
+  kable_styling()
+```
