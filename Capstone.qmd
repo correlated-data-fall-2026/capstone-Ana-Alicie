@@ -108,7 +108,7 @@ summary(math_model_exch)
 ```
 
 ```{r}
-#data for math
+#data for recog
 recog_data <- nlsy_longer %>% 
   drop_na(RECOGZ, GA_cat, age, CSEX_XRND, HGCREV1986_1986, MAGEBIR_XRND)%>%
   as.data.frame()
@@ -138,8 +138,70 @@ recog_model_exch <- recog_data %>%
 
 summary(recog_model_exch) 
 ```
+```{r}
+#data for comprehension
+comp_data <- nlsy_longer %>% 
+  drop_na(COMPZ, GA_cat, age, CSEX_XRND, HGCREV1986_1986, MAGEBIR_XRND)%>%
+  as.data.frame()
+
+#possible corstrs
+comp_model_unst <- comp_data %>% 
+  geem(COMPZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'unstructured')
+
+summary(comp_model_unst) 
+
+comp_model_indep <- comp_data %>% 
+  geem(COMPZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'independence')
+
+summary(comp_model_indep) 
+
+comp_model_ar1 <- comp_data %>% 
+  geem(COMPZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'ar1')
+
+summary(comp_model_ar1) 
+
+comp_model_exch <- comp_data %>% 
+  geem(COMPZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'exchangeable')
+
+summary(comp_model_exch)
+```
 
 
+```{r}
+#data for vocab
+voc_data <- nlsy_longer %>% 
+  drop_na(PPVTZ, GA_cat, age, CSEX_XRND, HGCREV1986_1986, MAGEBIR_XRND)%>%
+  as.data.frame()
+
+#possible corstrs
+voc_model_unst <- voc_data %>% 
+  geem(PPVTZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'unstructured')
+
+summary(voc_model_unst) 
+
+voc_model_indep <- voc_data %>% 
+  geem(PPVTZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'independence')
+
+summary(voc_model_indep) 
+
+voc_model_ar1 <- voc_data %>% 
+  geem(PPVTZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'ar1')
+
+summary(voc_model_ar1) 
+
+voc_model_exch <- voc_data %>% 
+  geem(PPVTZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+       data = ., id = CPUBID_XRND, corstr = 'exchangeable')
+
+summary(voc_model_exch)
+```
 
 
 
