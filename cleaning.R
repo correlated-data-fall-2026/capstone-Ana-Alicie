@@ -23,5 +23,9 @@ nlsy_longer <- nlsy_longer %>%
          GA_cat = factor(if_else(PST0002_XRND < 37, "Preterm", "At term"),
                          levels = c("At term", "Preterm")))
 
+nlsy_longer <- nlsy_longer %>%
+  mutate(sex = factor(if_else(CSEX_XRND ==1, "Male", "Female"),
+                      levels = c("Male", "Female")))
+
 
 view(nlsy_longer)
