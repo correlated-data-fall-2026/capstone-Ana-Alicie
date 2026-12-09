@@ -57,8 +57,8 @@ nlsy_longer |>
   ggplot(aes(x = age, y = COMPZ, color = GA_cat)) +
   geom_line(aes(group = CPUBID_XRND), alpha = 0.05) +
   stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
-  labs(x = "Age", y = "Age-standardized PIAT Reading Comprehension score", color = "Birth status") +
-  coord_cartesian(xlim = c(3, 20), ylim = c(0, 150))
+  labs(x = "Age (years)", y = "Age-standardized PIAT Reading Comprehension score", color = "Birth Status") +
+  coord_cartesian(xlim = c(3, 20), ylim = c(0, 150)) + theme_classic()
 ```
 
 ```{r}
@@ -78,30 +78,25 @@ library(geeM) # for GEE
 library(kableExtra) # for the table
 #data for math
 math_data <- nlsy_longer %>% 
-  drop_na(MATHZ, GA_cat, age, CSEX_XRND, HGCREV1986_1986, MAGEBIR_XRND)%>%
+  drop_na(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)%>%
   as.data.frame()
   
 #possible corstrs
-math_model_unst <- math_data %>% 
-  geem(MATHZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
-       data = ., id = CPUBID_XRND, corstr = 'unstructured')
-
-summary(math_model_unst) 
 
 math_model_indep <- math_data %>% 
-  geem(MATHZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+  geem(MATHZ ~ GA_cat * age + sex + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'independence')
 
 summary(math_model_indep) 
 
 math_model_ar1 <- math_data %>% 
-  geem(MATHZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+  geem(MATHZ ~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'ar1')
 
 summary(math_model_ar1) 
 
 math_model_exch <- math_data %>% 
-  geem(MATHZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+  geem(MATHZ ~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'exchangeable')
 
 summary(math_model_exch) 
@@ -110,30 +105,25 @@ summary(math_model_exch)
 ```{r}
 #data for recog
 recog_data <- nlsy_longer %>% 
-  drop_na(RECOGZ, GA_cat, age, CSEX_XRND, HGCREV1986_1986, MAGEBIR_XRND)%>%
+  drop_na(RECOGZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)%>%
   as.data.frame()
   
 #possible corstrs
-recog_model_unst <- recog_data %>% 
-  geem(RECOGZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
-       data = ., id = CPUBID_XRND, corstr = 'unstructured')
-
-summary(recog_model_unst) 
 
 recog_model_indep <- recog_data %>% 
-  geem(RECOGZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+  geem(RECOGZ ~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'independence')
 
 summary(recog_model_indep) 
 
 recog_model_ar1 <- recog_data %>% 
-  geem(RECOGZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+  geem(RECOGZ ~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'ar1')
 
 summary(recog_model_ar1) 
 
 recog_model_exch <- recog_data %>% 
-  geem(RECOGZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+  geem(RECOGZ ~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'exchangeable')
 
 summary(recog_model_exch) 
@@ -141,30 +131,25 @@ summary(recog_model_exch)
 ```{r}
 #data for comprehension
 comp_data <- nlsy_longer %>% 
-  drop_na(COMPZ, GA_cat, age, CSEX_XRND, HGCREV1986_1986, MAGEBIR_XRND)%>%
+  drop_na(COMPZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)%>%
   as.data.frame()
 
 #possible corstrs
-comp_model_unst <- comp_data %>% 
-  geem(COMPZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
-       data = ., id = CPUBID_XRND, corstr = 'unstructured')
-
-summary(comp_model_unst) 
 
 comp_model_indep <- comp_data %>% 
-  geem(COMPZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+  geem(COMPZ ~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'independence')
 
 summary(comp_model_indep) 
 
 comp_model_ar1 <- comp_data %>% 
-  geem(COMPZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+  geem(COMPZ ~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'ar1')
 
 summary(comp_model_ar1) 
 
 comp_model_exch <- comp_data %>% 
-  geem(COMPZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+  geem(COMPZ ~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'exchangeable')
 
 summary(comp_model_exch)
@@ -174,30 +159,25 @@ summary(comp_model_exch)
 ```{r}
 #data for vocab
 voc_data <- nlsy_longer %>% 
-  drop_na(PPVTZ, GA_cat, age, CSEX_XRND, HGCREV1986_1986, MAGEBIR_XRND)%>%
+  drop_na(PPVTZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)%>%
   as.data.frame()
 
 #possible corstrs
-voc_model_unst <- voc_data %>% 
-  geem(PPVTZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
-       data = ., id = CPUBID_XRND, corstr = 'unstructured')
-
-summary(voc_model_unst) 
 
 voc_model_indep <- voc_data %>% 
-  geem(PPVTZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+  geem(PPVTZ ~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'independence')
 
 summary(voc_model_indep) 
 
 voc_model_ar1 <- voc_data %>% 
-  geem(PPVTZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+  geem(PPVTZ ~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'ar1')
 
 summary(voc_model_ar1) 
 
 voc_model_exch <- voc_data %>% 
-  geem(PPVTZ ~ GA_cat * age + CSEX_XRND  + HGCREV1986_1986 + MAGEBIR_XRND,
+  geem(PPVTZ ~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'exchangeable')
 
 summary(voc_model_exch)
@@ -205,21 +185,37 @@ summary(voc_model_exch)
 
 
 
-
 ```{r}
 #code for my last long mp
 #for residual
-reasoning_data %>% 
-  drop_na(Reasoning, Years, BOOSTER, AgeAtBaseline, GENDER, ReasoningBase) %>%
-  mutate(Pred = as.vector(model.matrix(~ Years * BOOSTER + AgeAtBaseline + GENDER  + ReasoningBase,
-                                       data = .) %*% reasoning_model$beta),
-         Resid = Reasoning - Pred) %>% 
+nlsy_longer %>% 
+  drop_na(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
+   #mutate(Pred = as.vector(model.matrix(~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
+   #                                    data = .) %*% math_model_exch$beta),
+    #     Resid = MATHZ - Pred) %>%
+  mutate(Pred = predict(math_model_exch), Resid = MATHZ - Pred) %>%
   ggplot(aes(x = Pred, y = Resid)) + 
   geom_point(alpha = .2) + 
   geom_hline(yintercept = 0) + 
   geom_smooth(se = FALSE) + 
   theme_classic() 
+
 ```
+```{r}
+nlsy_longer %>% 
+  drop_na(RECOGZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
+   mutate(Pred = as.vector(model.matrix(~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
+                                       data = .) %*% math_model_exch$beta),
+         Resid = RECOGZ - Pred) %>%
+  ggplot(aes(x = Pred, y = Resid)) + 
+  geom_point(alpha = .2) + 
+  geom_hline(yintercept = 0) + 
+  geom_smooth(se = FALSE) + 
+  theme_classic() 
+
+```
+
+
 
 ```{r}
 #code for my last long mp
