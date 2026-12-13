@@ -199,7 +199,6 @@ nlsy_longer %>%
   geom_hline(yintercept = 0) + 
   geom_smooth(se = FALSE) + 
   theme_classic() 
-
 ```
 ```{r}
 nlsy_longer %>% 
@@ -215,30 +214,43 @@ nlsy_longer %>%
 
 ```
 
-
-
 ```{r}
-#code for my last long mp
-#for residual
-reasoning_data %>% 
-  drop_na(Reasoning, Years, BOOSTER, AgeAtBaseline, GENDER, ReasoningBase) %>%
-  mutate(Pred = as.vector(model.matrix(~ Years * BOOSTER + AgeAtBaseline + GENDER + ReasoningBase,
-                                       data = .) %*% reasoning_model$beta),
-         Resid = Reasoning - Pred) %>% 
-  ggplot(aes(x = Years, y = Resid)) +  
+nlsy_longer %>% 
+  drop_na(COMPZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
+   mutate(Pred = as.vector(model.matrix(~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
+                                       data = .) %*% math_model_exch$beta),
+         Resid = COMPZ - Pred) %>%
+  ggplot(aes(x = Pred, y = Resid)) + 
   geom_point(alpha = .2) + 
   geom_hline(yintercept = 0) + 
   geom_smooth(se = FALSE) + 
   theme_classic() 
 ```
 
+
+
+```{r}
+nlsy_longer %>% 
+  drop_na(PPVTZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
+   mutate(Pred = as.vector(model.matrix(~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
+                                       data = .) %*% math_model_exch$beta),
+         Resid = PPVTZ - Pred) %>%
+  ggplot(aes(x = Pred, y = Resid)) + 
+  geom_point(alpha = .2) + 
+  geom_hline(yintercept = 0) + 
+  geom_smooth(se = FALSE) + 
+  theme_classic() 
+```
+
+
+
 ```{r}
 #code from last mp
-coef_table <- data.frame ("Term" = c("Years", "Years × Booster"),
-                          "Estimate" = c(0.062, 0.564),
-                          "Robust SE" = c(0.095, 0.122),
-                          "p" = c("0.515", "< 0.001"))
-coef_table %>%
-  kbl(digits = 3) %>%
-  kable_styling()
+#coef_table <- data.frame ("Term" = c("Years", "Years × Booster"),
+#                          "Estimate" = c(0.062, 0.564),
+#                          "Robust SE" = c(0.095, 0.122),
+#                          "p" = c("0.515", "< 0.001"))
+#coef_table %>%
+ # kbl(digits = 3) %>%
+ # kable_styling()
 ```
