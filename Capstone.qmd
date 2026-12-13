@@ -188,59 +188,52 @@ summary(voc_model_exch)
 ```{r}
 #code for my last long mp
 #for residual
-nlsy_longer %>% 
+math_res <- nlsy_longer %>% 
   drop_na(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
-   #mutate(Pred = as.vector(model.matrix(~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
-   #                                    data = .) %*% math_model_exch$beta),
-    #     Resid = MATHZ - Pred) %>%
-  mutate(Pred = predict(math_model_exch), Resid = MATHZ - Pred) %>%
-  ggplot(aes(x = Pred, y = Resid)) + 
-  geom_point(alpha = .2) + 
-  geom_hline(yintercept = 0) + 
-  geom_smooth(se = FALSE) + 
-  theme_classic() 
+   mutate(Pred = as.vector(model.matrix(~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
+                                       data = .) %*% math_model_exch$beta),
+         Resid = MATHZ - Pred, Outcome = "Math")
+
 ```
+
 ```{r}
-nlsy_longer %>% 
+
+recog_res <- nlsy_longer %>% 
   drop_na(RECOGZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
    mutate(Pred = as.vector(model.matrix(~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
-                                       data = .) %*% math_model_exch$beta),
-         Resid = RECOGZ - Pred) %>%
-  ggplot(aes(x = Pred, y = Resid)) + 
-  geom_point(alpha = .2) + 
-  geom_hline(yintercept = 0) + 
-  geom_smooth(se = FALSE) + 
-  theme_classic() 
+                                       data = .) %*% recog_model_exch$beta),
+         Resid = RECOGZ - Pred, Outcome = "Reading Recognition") 
 
 ```
 
 ```{r}
-nlsy_longer %>% 
+ comp_res <- nlsy_longer %>% 
   drop_na(COMPZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
    mutate(Pred = as.vector(model.matrix(~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
-                                       data = .) %*% math_model_exch$beta),
-         Resid = COMPZ - Pred) %>%
-  ggplot(aes(x = Pred, y = Resid)) + 
-  geom_point(alpha = .2) + 
-  geom_hline(yintercept = 0) + 
-  geom_smooth(se = FALSE) + 
-  theme_classic() 
+                                       data = .) %*% comp_model_ar1$beta),
+         Resid = COMPZ - Pred, Outcome = "Reading Comprehension")
 ```
 
 
 
 ```{r}
-nlsy_longer %>% 
+voc_res <- nlsy_longer %>% 
   drop_na(PPVTZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
    mutate(Pred = as.vector(model.matrix(~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
-                                       data = .) %*% math_model_exch$beta),
-         Resid = PPVTZ - Pred) %>%
+                                       data = .) %*% voc_model_ar1$beta),
+         Resid = PPVTZ - Pred, Outcome = "Vocabulary") 
+```
+
+```{r}
+bind_rows(math_res, recog_res, comp_res, voc_res) %>%
   ggplot(aes(x = Pred, y = Resid)) + 
   geom_point(alpha = .2) + 
   geom_hline(yintercept = 0) + 
   geom_smooth(se = FALSE) + 
-  theme_classic() 
+  facet_wrap(~ Outcome) +
+  theme_classic()
 ```
+
 
 
 
