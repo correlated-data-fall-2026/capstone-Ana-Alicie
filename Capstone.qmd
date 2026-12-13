@@ -29,48 +29,68 @@ nlsy_longer %>%
 ```
 
 ```{r}
-nlsy_longer |> 
-  filter(!is.na(MATHZ),
-         PST0002_XRND > 0) |> 
-  ggplot(aes(x = age, y = MATHZ, color = GA_cat)) +
-  geom_line(aes(group = CPUBID_XRND), alpha = 0.05) +
-  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
-  labs(x = "Age", y = "Age-standardized PIAT Math score", color = "Birth status") +
-  coord_cartesian(xlim = c(3, 20), ylim = c(50, 150))
+# nlsy_longer |> 
+#   filter(!is.na(MATHZ),
+#          PST0002_XRND > 0) |> 
+#   ggplot(aes(x = age, y = MATHZ, color = GA_cat)) +
+#   geom_line(aes(group = CPUBID_XRND), alpha = 0.05) +
+#   stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
+#   labs(x = "Age", y = "Age-standardized PIAT Math score", color = "Birth status") +
+#   coord_cartesian(xlim = c(3, 20), ylim = c(50, 150))
 ```
 
 ```{r}
-nlsy_longer |> 
-  filter(!is.na(RECOGZ),
-         PST0002_XRND > 0) |> 
-  ggplot(aes(x = age, y = RECOGZ, color = GA_cat)) +
-  geom_line(aes(group = CPUBID_XRND), alpha = 0.05) +
-  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
-  labs(x = "Age", y = "Age-standardized PIAT Reading Recognition score", color = "Birth status") +
-  coord_cartesian(xlim = c(3, 20), ylim = c(50, 150))
+# nlsy_longer |> 
+#   filter(!is.na(RECOGZ),
+#          PST0002_XRND > 0) |> 
+#   ggplot(aes(x = age, y = RECOGZ, color = GA_cat)) +
+#   geom_line(aes(group = CPUBID_XRND), alpha = 0.05) +
+#   stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
+#   labs(x = "Age", y = "Age-standardized PIAT Reading Recognition score", color = "Birth status") +
+#   coord_cartesian(xlim = c(3, 20), ylim = c(50, 150))
 ```
 
 ```{r}
-nlsy_longer |> 
-  filter(!is.na(COMPZ),
-         PST0002_XRND > 0) |> 
-  ggplot(aes(x = age, y = COMPZ, color = GA_cat)) +
-  geom_line(aes(group = CPUBID_XRND), alpha = 0.05) +
-  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
-  labs(x = "Age (years)", y = "Age-standardized PIAT Reading Comprehension score", color = "Birth Status") +
-  coord_cartesian(xlim = c(3, 20), ylim = c(0, 150)) + theme_classic()
+# nlsy_longer |> 
+#   filter(!is.na(COMPZ),
+#          PST0002_XRND > 0) |> 
+#   ggplot(aes(x = age, y = COMPZ, color = GA_cat)) +
+#   geom_line(aes(group = CPUBID_XRND), alpha = 0.05) +
+#   stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
+#   labs(x = "Age (years)", y = "Age-standardized PIAT Reading Comprehension score", color = "Birth Status") +
+#   coord_cartesian(xlim = c(3, 20), ylim = c(0, 150)) + theme_classic()
 ```
 
 ```{r}
-nlsy_longer |> 
-  filter(!is.na(PPVTZ),
-         PST0002_XRND > 0) |> 
-  ggplot(aes(x = age, y = PPVTZ, color = GA_cat)) +
+# nlsy_longer |> 
+#   filter(!is.na(PPVTZ),
+#          PST0002_XRND > 0) |> 
+#   ggplot(aes(x = age, y = PPVTZ, color = GA_cat)) +
+#   geom_line(aes(group = CPUBID_XRND), alpha = 0.05) +
+#   stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
+#   labs(x = "Age", y = "Age-standardized PPVT Receptive Vocabulary score", color = "Birth status") +
+#   coord_cartesian(xlim = c(3, 20), ylim = c(0, 150))
+```
+
+```{r}
+
+nlsy_longer |>
+  pivot_longer(c(MATHZ, RECOGZ, COMPZ, PPVTZ), names_to = "Test", values_to = "Score") |>
+  mutate(Test = factor(Test,
+                       levels = c("MATHZ", "RECOGZ", "COMPZ", "PPVTZ"),
+                       labels = c("Math", "Reading Recognition", "Reading Comprehension", "Vocabulary"))) |> 
+  filter(!is.na(Score), PST0002_XRND > 0) |>
+  ggplot(aes(x = age, y = Score, color = GA_cat)) +
   geom_line(aes(group = CPUBID_XRND), alpha = 0.05) +
   stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
-  labs(x = "Age", y = "Age-standardized PPVT Receptive Vocabulary score", color = "Birth status") +
-  coord_cartesian(xlim = c(3, 20), ylim = c(0, 150))
+  facet_wrap(~ Test) +
+  theme_classic()
 ```
+
+
+
+
+
 
 ```{r}
 
@@ -186,7 +206,7 @@ summary(voc_model_exch)
 
 
 ```{r}
-#code for my last long mp
+#code from last mp
 #for residual
 math_res <- nlsy_longer %>% 
   drop_na(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
@@ -225,6 +245,11 @@ voc_res <- nlsy_longer %>%
 ```
 
 ```{r}
+#| label: fig-resid
+#| echo: false
+#| fig-cap: "Residuals against predicted values for the four final GEE models. The line is a smoothed trend."
+
+
 bind_rows(math_res, recog_res, comp_res, voc_res) %>%
   ggplot(aes(x = Pred, y = Resid)) + 
   geom_point(alpha = .2) + 
