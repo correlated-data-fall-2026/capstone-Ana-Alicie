@@ -14,18 +14,6 @@ Quarto enables you to weave together content and executable code into a finished
 source("cleaning.R")
 library(tidyverse)
 library(tidyr)
-#library(lme4)
-#library(geeM)
-
-nlsy_longer %>%
-  ggplot(aes(x = age, y = MATHZ, group = CPUBID_XRND)) + geom_line() + xlim(3,20) + ylim(0,150)
-nlsy_longer %>%
-  ggplot(aes(x = age, y = RECOGZ, group = CPUBID_XRND)) + geom_line()+ xlim(3,20) + ylim(0,150)
-nlsy_longer %>%
-  ggplot(aes(x = age, y = COMPZ, group = CPUBID_XRND)) + geom_line() + xlim(3,20) + ylim(0,150)
-nlsy_longer %>%
-  ggplot(aes(x = age, y = PPVTZ, group = CPUBID_XRND)) + geom_line() + xlim(3,20) + ylim(0,150)
-
 ```
 
 
@@ -204,4 +192,78 @@ bind_rows(math_res, recog_res, comp_res, voc_res) %>%
   facet_wrap(~ Outcome) +
   theme_classic()
 ```
+
+
+```{r}
+#| label: tbl-corstr
+#| tbl-cap: "Average percentage difference between model-based and robust standard errors for each working correlation structure. Lower values indicate a better fit; the selected structure for each outcome is in bold."
+#| echo: false
+library(tibble)
+library(kableExtra)
+
+#TABLES
+
+corr_table <- tribble(
+  ~Outcome,    ~Independence, ~Exchangeable, ~AR1,
+  "Math",  "45.2%",   "5.6%","10.5%", 
+  "Reading Recognition","39.4%",   "10.1%", "3.6%", 
+  "Reading Comprehension","36.5%",  "5.4%","8.4%", 
+  "Vocabulary", "22.5%",  "5.7%", "5.3%", 
+)
+corr_table |> 
+  kbl() |> 
+  kable_styling()
+
+
+
+```
+
+```{r}
+#| label: tbl-corr
+#| tbl-cap: "Estimated correlation between two scores from the same child, and how they differ by time, under the chosen working correlation structure for each outcome."
+#| echo: false
+
+
+corr_est_table <- tribble(
+  ~Outcome,~Structure,~`2 years apart`,~`4 years apart`,~`6 years apart`,
+  "Math","Exchangeable", "0.54","0.54","0.54",
+  "Reading Recognition","AR1","0.70","0.50", "0.35",
+  "Reading Comprehension", "Exchangeable", "0.51","0.51","0.51",
+  "Vocabulary","AR1","0.60","0.36","0.21"
+)
+corr_est_table |> 
+  kbl() |> 
+  kable_styling()
+
+```
+
+
+
+```{r}
+#| label: tbl-coef
+#| tbl-cap: "Coefficient estimates from the final model for each outcome.* p < 0.05"
+#| echo: false
+library(tibble)
+library(kableExtra)
+
+#TABLES
+
+coef_table <- tribble(
+  ~Term,~Math,~`Reading Recognition`, ~`Reading Comprehension`, ~Vocabulary,
+  "Correlation structure","Exchangeable","AR1","Exchangeable","AR1",
+  "Preterm","-0.72","-1.92*","-1.47","-0.30",
+  "Age (years)","0.13*","-0.32*","-1.42*","0.86*",
+  "Preterm*Age","-0.05","0.04","0.06","-0.12",
+  "Female","-0.42","2.33*","1.47*","0.36",
+  "Maternal education", "1.80*","1.93*","1.76*","3.02*",
+  "Maternal age at birth","0.35*","0.23*","0.06*","0.26*"
+)
+coef_table |> 
+  kbl() |> 
+  kable_styling()
+
+
+
+```
+
 
