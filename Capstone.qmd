@@ -30,6 +30,7 @@ nlsy_longer |>
   filter(!is.na(Score), PST0002_XRND > 0) |>
   ggplot(aes(x = age, y = Score, color = GA_cat)) +
   stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
+  labs(x = "Age", y = "Age-standardized PIAT scores", color = "Birth status") +
   scale_color_manual(values = c("At term" = "#D3E7A7", "Preterm" = "#FCB2C7"))+
   facet_wrap(~ Test) +
   theme_classic()
@@ -38,7 +39,6 @@ nlsy_longer |>
 
 
 ```{r}
-
 library(geeM) # for GEE
 library(kableExtra) # for the table
 #data for math
