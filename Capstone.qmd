@@ -14,8 +14,53 @@ Quarto enables you to weave together content and executable code into a finished
 source("cleaning.R")
 library(tidyverse)
 library(tidyr)
+library(tibble)
+library(kableExtra)
 ```
 
+```{r}
+math_data <- nlsy_longer %>% 
+  drop_na(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
+  arrange(CPUBID_XRND, age) %>%
+  as.data.frame()
+
+recog_data <- nlsy_longer %>% 
+  drop_na(RECOGZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
+  arrange(CPUBID_XRND, age) %>%
+  as.data.frame()
+
+comp_data <- nlsy_longer %>% 
+  drop_na(COMPZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
+  arrange(CPUBID_XRND, age) %>%
+  as.data.frame()
+
+voc_data <- nlsy_longer %>% 
+  drop_na(PPVTZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
+  arrange(CPUBID_XRND, age) %>%
+  as.data.frame()
+
+nrow(math_data)
+nrow(recog_data)
+nrow(comp_data)
+nrow(voc_data)
+
+n_distinct(math_data$CPUBID_XRND)
+n_distinct(recog_data$CPUBID_XRND)
+n_distinct(comp_data$CPUBID_XRND)
+n_distinct(voc_data$CPUBID_XRND)
+```
+```{r}
+data_table <- tribble(
+  ~`Area of Study (Outcome)`, ~`Number of Observations`, ~`Number of Children`,
+  "Math","30511","8086",
+  "Reading Recognition","30389", "8074",
+  "Reading Comprehension","25984", "7788",
+  "Vocabulary","18059","8332"
+)
+data_table |> 
+  kbl() |> 
+  kable_styling()
+```
 
 
 ```{r}
@@ -243,8 +288,6 @@ corr_est_table |>
 #| label: tbl-coef
 #| tbl-cap: "Coefficient estimates from the final model for each outcome.* p < 0.05"
 #| echo: false
-library(tibble)
-library(kableExtra)
 
 #TABLES
 
