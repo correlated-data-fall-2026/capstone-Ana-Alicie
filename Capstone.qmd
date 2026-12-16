@@ -12,6 +12,7 @@ format:
     toc-depth: 2
     embed-resources: true
 bibliography: Capstone.Library.bib
+abstract: "This longitudinal analysis examined whether children born preterm follow different trajectories of cognitive and academic development across childhood and adolescence compared with children born at term. Data from the NLSY79 Children and Young Adults study (1986–2014) included age-standardized scores in mathematics, reading recognition, reading comprehension, and vocabulary. Generalized estimating equations (GEE) were used to account for repeated assessments within children. After adjusting for child sex, maternal education, and maternal age at childbirth, no statistically significant differences were found between the two groups in how their average scores changed with age across all four outcomes."
 ---
 
 ```{r setup, include=FALSE}
