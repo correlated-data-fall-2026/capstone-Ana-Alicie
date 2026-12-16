@@ -45,8 +45,6 @@ The four outcomes were measures of children’s cognitive and academic performan
 
 The main predictor was preterm birth status. Children were classified as ‘Preterm’ if they were born before 37 weeks of gestation and as ‘At term’ otherwise. Other predictors included the child’s age at each assessment, sex, maternal education, and maternal age at childbirth. Maternal education was measured by the highest grade the mother had completed by 1986.
 
-For each outcome, the observations with missing values for the test score were removed, birth status, age, sex, maternal education, or maternal age at childbirth. This left 30,511 mathematics observations from 8,086 children, 30,389 reading recognition observations from 8,074 children, 25,984 reading comprehension observations from 7,788 children, and 18,059 vocabulary observations from 8,332 children (Table 1). Within each dataset, observations were sorted by child ID and then by age to ensure that repeated measurements for each child were in chronological order.
-
 ```{r, echo = FALSE, results = "hide"}
 math_data <- nlsy_longer %>% 
   drop_na(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
@@ -79,9 +77,11 @@ n_distinct(comp_data$CPUBID_XRND)
 n_distinct(voc_data$CPUBID_XRND)
 ```
 
+For each outcome, observations with missing values for the test score, birth status, age, sex, maternal education, or maternal age at childbirth were removed. The final sample sizes ranged from 7,788 to 8,332 children and from 18,059 to 30,511 observations across the four outcomes (@tbl-datapts). Within each dataset, observations were sorted by child ID and then by age to ensure that repeated measurements for each child were in chronological order.
+
 ```{r}
 #| label: tbl-datapts
-#| tbl-cap: "Number of observations and number of children included in the data analysis, after removing missing values." 
+#| tbl-cap: "Number of observations and children included in each analysis after excluding observations with missing values." 
 #| echo: false
 
 data_table <- tribble(
@@ -96,7 +96,28 @@ data_table |>
   kable_styling()
 ```
 
-\[add figure and explanation\]
+@fig-data shows how average age-standardized test scores varied with age among children born preterm and those born at term.
+
+```{r}
+#| label: fig-data
+#| echo: false
+#| fig-cap: "Age-standardized test scores by age for children born preterm and at term."
+nlsy_longer |>
+  pivot_longer(c(MATHZ, RECOGZ, COMPZ, PPVTZ), names_to = "Test", values_to = "Score") |>
+  mutate(Test = factor(Test,
+                       levels = c("MATHZ", "RECOGZ", "COMPZ", "PPVTZ"),
+                       labels = c("Math", "Reading Recognition", "Reading Comprehension", "Vocabulary"))) |> 
+  filter(!is.na(Score), PST0002_XRND > 0) |>
+  ggplot(aes(x = age, y = Score, color = GA_cat)) +
+  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
+  labs(x = "Age", y = "Age-Standardized Test Scores", color = "Birth status") +
+  scale_color_manual(values = c("At term" = "#D3E7A7", "Preterm" = "#FCB2C7")) +
+  scale_color_manual(values = c("At term" = "#D3E7A7", "Preterm" = "#FCB2C7"))+
+  facet_wrap(~ Test) +
+  theme_classic()
+```
+
+For all four outcomes, the two groups showed relatively similar patterns throughout most of childhood, although children born preterm generally scored slightly lower. Average math and reading recognition scores remained relatively stable during childhood but declined during adolescence. In contrast, average reading comprehension scores declined more consistently with age. Vocabulary scores fluctuated across ages, with larger differences between the two groups at older ages. Since these scores were standardized by age, a decline in scores reflects lower performance relative to same-age peers rather than necessarily a decline in children's actual abilities.
 
 ## Methods
 
@@ -104,9 +125,9 @@ data_table |>
 
 It cannot be assumed that our data points are independent of one another. Each child was tested several times, and a child who scores high at age 6 is likely to score high again at age 8, so scores from the same child are most likely correlated. One way to account for this correlation is to use Generalized Estimating Equations [@liang1986longitudinal], or GEE for short, which was fit with the R package geeM [@mcdaniel2013geem]. R [@rlanguage] was used for all data analysis.
 
-GEE is an estimating approach to a model when observations of the same individual or unit are naturally correlated. Observations in our data are grouped by each individual child, and the model treats the scores within a cluster as correlated while treating different children as independent. There are two parts in GEE: a mean model, which describes how the average scores are related to the predictors, and a working correlation structure, which is the hypothesized pattern of how the clustered observations relate to one another. The term “working” describes a correlations structure that must not necessarily be correct.
+GEE is an approach to estimating model parameters when observations of the same individual or unit are naturally correlated. Observations in our data are grouped by each individual child, and the model treats the scores within a cluster as correlated while assuming that different children are independent. There are two main components of GEE: a mean model, which describes how the average scores are related to the predictors, and a working correlation structure, which is the hypothesized pattern of how the clustered observations relate to one another. The term “working” indicates that the assumed correlation structure doesn’t have to be correct.
 
-GEE was chosen as the method to calculate our research question because the research question asks about the overall population average, which is what GEE answers, and not each individual's average, which, if that was the case, another method should have been used. One of the biggest advantages of using GEE is that it requires very few assumptions. The mean model must be correct, and robust standard errors remain valid even if the working correlation is misspecified.
+GEE was chosen to address our research question because we were interested in population-average developmental trajectories rather than individual developmental trajectories. One of the biggest advantages of using GEE is that it requires relatively few assumptions. As long as the mean model is correct, robust standard errors remain valid even if the working correlation is incorrect [@liang1986longitudinal].
 
 #### Mean Models
 
@@ -137,7 +158,7 @@ The three working correlations tested for all the four models are:
 
 - Independence: assumes independence in all scores, like in ordinary linear regression.
 - Exchangeable: assumes any two scores of the same child are equally correlated, no matter how far apart in time.
-- First Order Autoregressive (AR(1)): assumes that scores by the same child that are taken closer in time are more correlated than scores of tests taken far apart.
+- First-Order Autoregressive (AR(1)): assumes that scores by the same child that are taken closer in time are more correlated than scores of tests taken far apart.
 
 ```{r, echo = FALSE, results = "hide"}
 #data for math
@@ -243,11 +264,11 @@ voc_model_exch <- voc_data %>%
 summary(voc_model_exch)
 ```
 
-To choose between structures, the model-based standard errors were compared with the robust standard errors. A small gap between the two means the correlation structure is closer to the truth. For each of the working correlation structures, the percentage difference between the two standard errors of each coefficient was calculated and then averaged across all the coefficients in the model (Table 2). The structure with the smallest average difference was selected.
+To choose between structures, the model-based standard errors were compared with the robust standard errors. A smaller gap between the two suggests that the working correlation structure may be more appropriate for the data. For each working correlation structure, the absolute percentage difference between the two standard errors of each coefficient was calculated and then averaged across all coefficients in the model (@tbl-corstr). The structure with the smallest average difference was selected.
 
 ```{r, echo = FALSE, results = "hide"}
 # Each percent difference was manually calculated, for all coefficients for all possible correlation structures for the four outcome models
-# An example calculation is for the math model using 'independence'corstr, we have the GA-catPreterm (a preterm child) model SE equal to 0.57680 and a robust SE equal to 0.86150. We subtracted the robust by the model SE and divided over the robust SE, and got the absolute value to get a percentage difference
+# An example calculation is for the math model using 'independence'corstr, we have the GA-catPreterm (a preterm child) model SE equal to 0.57680 and a robust SE equal to 0.86150. We subtracted the robust SE by the model-based and divided by the model-based SE, and got the absolute value to get a percentage difference
 abs((0.86150- 0.57680)/0.57680)
 #We did this calculation for all predictor estimates for the independence corstr, and got an average of 45.2% difference between model and robust SE, which means this corstr is far from the truth
 
@@ -274,11 +295,11 @@ corr_table |>
 
 This resulted in an exchangeable structure for Math (5.6%) and Reading comprehension (5.4%), and an AR(1) structure for Reading Recognition (3.6%) and Vocabulary (5.3%).
 
-The p values were based on robust standard errors using a significance level of 0.05. The models chosen were checked with residual plots. If a model is appropriate, residuals plotted against the predicted values should be centered around zero and have no curve or trend.
+The p-values were based on robust standard errors using a significance level of 0.05. The models chosen were checked with residual plots. If a model is appropriate, residuals plotted against the predicted values should be centered around zero and have no curve or trend.
 
 ## Results
 
-The estimated correlations show that repeated scores from the same child are strongly related. Using an exchangeable correlation structure, any two math scores from the same child have a correlation of about 0.54 and any two reading comprehension scores have a correlation of about 0.51 (Table 3). Using an AR(1) correlation structure, consecutive reading recognition scores (two years apart) have a correlation of around 0.70, and this value drops exponentially as the tests are compared with a test more distant in time. Consecutive vocabulary scores have a correlation of 0.60.
+The estimated correlations show that repeated scores from the same child are strongly related. Using an exchangeable correlation structure, any two math scores from the same child have a correlation of about 0.54 and any two reading comprehension scores have a correlation of about 0.51 (@tbl-corr). Using an AR(1) correlation structure, consecutive reading recognition scores (two years apart) have a correlation of around 0.70, and this value drops exponentially as the tests are compared with a test more distant in time. Consecutive vocabulary scores have a correlation of 0.60.
 
 ```{r}
 #| label: tbl-corr
@@ -299,7 +320,7 @@ corr_est_table |>
 
 ```
 
-The final models for each outcome was used to assess whether preterm and at term children follow different developmental trajectories. For all four outcomes, the Preterm\*age interaction was small and not statistically significant (Table 4). Therefore there is no significant evidence that preterm children catch up or fall further behind at term children during their childhood and adolescence, so their predicted trajectories for the different birth status groups are roughly parallel for all the four outcomes.
+The final models for each outcome were used to assess whether preterm and at term children follow different developmental trajectories. For all four outcomes, the Preterm\*age interaction was small and not statistically significant (@tbl-coef). Therefore there is no significant evidence that preterm children catch up or fall further behind at term children during their childhood and adolescence, so their predicted trajectories for the different birth status groups are roughly parallel for all four outcomes.
 
 ```{r}
 #| label: tbl-coef
@@ -324,11 +345,11 @@ coef_table |>
 
 ```
 
-Although the gap did not change with age, for all four tests preterm children scored lower than at term. In math, preterm children scored 0.7 less than at term children, in reading comprehension this difference was 1.5 points less and in vocabulary it was 0.3 points less, but none of these differences were statistically significant (p = 0.30, p = 0.09, and p = 0.77, respectively). In reading recognition, however, there was significant evidence that preterm children scored about 1.9 points lower than at term children. These results show smaller gaps than described in other research papers [@allotey2018cognitive; @bhutta2002cognitive], and is likely because most likely the preterm children were moderate to late preterm, rather than extremely preterm children, which would possibly lead to more extreme results [@mangin2017cognitive].
+Although the gap did not change with age, for all four tests, preterm children scored lower than at term children. In math, preterm children scored 0.7 points less than at term children; in reading comprehension, this difference was 1.5 points less, and in vocabulary, it was 0.3 points less, but none of these differences were statistically significant (p = 0.30, p = 0.09, and p = 0.77, respectively). In reading recognition, however, there was significant evidence that preterm children scored about 1.9 points lower than at term children. These results show smaller gaps than described in other research papers [@allotey2018cognitive; @bhutta2002cognitive], and this is likely because most likely the preterm children were moderate to late preterm, rather than extremely preterm children, which would possibly lead to more extreme results [@mangin2017cognitive].
 
 Other interesting findings from the models show that maternal education was significant for all outcomes, and associated with scores of about 1.8 points higher per year of education in math, 1.9 in reading recognition, 1.8 in reading comprehension and 3.0 in vocabulary (all p values \<0.001). Comparing children whose mother attended college and not, the point difference could range between around 7 to 12 points, which is much larger than the preterm gap. Mothers who conceived when older had their children score higher on every test (all p values \< 0.01), and girls scored significantly higher than boys in reading recognition (2.9 additional points, p \<0.001) and in reading comprehension (1.5 additional points, p \<0.001), with no significant sex difference in math or vocabulary.
 
-The residual plots for the four final models are shown in Figure 2. For all four outcomes, the residuals are centered around zero across most of the range of predicted values, and the smoothed trend stays roughly horizontal and around zero for the most part, which agrees with the linear mean models proposed. The exception is at the lowest predicted scores, where in every panel the line bends upward, meaning all the models underpredict the scores of the children that it expects to score lowest. This could be due to the few values of data on lower results, so this curve has little influence on overall estimates. Vocabulary residuals are more spread out than the others, showing a greater variability in Peabody Picture Vocabulary Test scores. Overall, the residual plots suggest the mean model fits the data reasonably well.
+The residual plots for the four final models are shown in @fig-resid. For all four outcomes, the residuals are centered around zero across most of the range of predicted values, and the smoothed trend stays roughly horizontal and around zero for the most part, which agrees with the linear mean models proposed. The exception is at the lowest predicted scores, where in every panel the line bends upward, meaning all the models underpredict the scores of the children that it expects to score lowest. This could be due to the few values of data on lower results, so this curve has little influence on overall estimates. Vocabulary residuals are more spread out than the others, showing a greater variability in Peabody Picture Vocabulary Test scores. Overall, the residual plots suggest the mean model fits the data reasonably well.
 
 ```{r, echo = FALSE}
 #for residual
@@ -373,24 +394,21 @@ bind_rows(math_res, recog_res, comp_res, voc_res) %>%
 
 ## Conclusion
 
-alicie
+After accounting for the child’s biological sex, maternal education, and maternal age at childbirth, we didn’t find statistically significant evidence that children born preterm and children born at term differed in how their average scores in math, reading recognition, reading comprehension, and vocabulary changed with age.
 
-## Code for image to be added in data
+Our findings are generally consistent with those of @mangin2017cognitive, who found relatively stable cognitive trajectories in both children born very preterm and those born at term. However, individual children may follow different developmental trajectories, as suggested by @staalnacke2015individual. Therefore, the similar average trajectories observed in our study don’t necessarily reflect the developmental experiences of every child born preterm. Preterm birth alone shouldn’t determine expectations for a child’s future cognitive or academic performance. Parents, caregivers, and educators should encourage children born preterm to explore their academic interests and provide support based on their individual strengths, abilities, and needs.
 
-```{r}
-#| label: fig-data
-#| echo: false
-#| fig-cap: "Age-standardized test scores by age for children born preterm and at term."
-nlsy_longer |>
-  pivot_longer(c(MATHZ, RECOGZ, COMPZ, PPVTZ), names_to = "Test", values_to = "Score") |>
-  mutate(Test = factor(Test,
-                       levels = c("MATHZ", "RECOGZ", "COMPZ", "PPVTZ"),
-                       labels = c("Math", "Reading Recognition", "Reading Comprehension", "Vocabulary"))) |> 
-  filter(!is.na(Score), PST0002_XRND > 0) |>
-  ggplot(aes(x = age, y = Score, color = GA_cat)) +
-  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
-  labs(x = "Age", y = "Age-Standardized Test Scores", color = "Birth status") +
-  scale_color_manual(values = c("At term" = "#D3E7A7", "Preterm" = "#FCB2C7"))+
-  facet_wrap(~ Test) +
-  theme_classic()
-```
+This potential variation in individual development also highlights one limitation of our study. Although GEE allows us to examine population-average trajectories and account for correlations among repeated observations from the same child, it doesn’t estimate individual intercepts or slopes. Future analyses could use mixed-effects models with random intercepts and slopes to account for differences in children’s initial test scores and their rates of change over time. This would allow us to examine how much cognitive development varies among children within each birth status group, even when the two groups show similar average trajectories.
+
+Another limitation of our study is that we grouped all children born before 37 weeks of gestation into a single preterm group, regardless of how early they were born. For example, a child born at 28 weeks and a child born at 36 weeks were both classified as preterm, although their cognitive and academic development may differ. Previous research has found that greater gestational age was associated with higher cognitive scores among children born preterm [@bhutta2002cognitive]. Grouping these children together could hide differences associated with the degree of prematurity. Future research could classify children into more specific groups based on their gestational age and examine whether children born earlier show different developmental trajectories from those born closer to term.
+
+We also assumed a linear relationship between age and test scores in our models. However, as shown in @fig-data, average test scores didn’t always change at a constant rate across ages. For example, average reading recognition scores remained relatively stable during childhood but declined more rapidly during adolescence. A single linear slope may therefore have failed to capture changes in the rate of development at different ages. Future analyses could explore nonlinear relationships between age and test scores using splines to better capture these changes.
+
+The number of assessments also varied across children, ranging from 1 to 5 per child, depending on the outcome. Although GEE can accommodate unequal numbers of repeated observations, children with fewer assessments provided less information about how their scores changed over time. In particular, children who were assessed only once didn’t provide information about changes within the same child. If children with fewer assessments differed systematically from those with more assessments in terms of their cognitive and academic performance, our estimated developmental trajectories may have been biased.
+
+Furthermore, in our analysis, maternal education was defined as the highest grade the mother had completed by 1986, when data collection for the child study began. However, some mothers may have continued their education as their children grew older, and these changes weren’t accounted for in our analysis. Given that higher maternal education was consistently associated with higher scores across all four outcomes, using maternal education measured at a single point in time may not fully capture its relationship with children’s cognitive and academic performance. 
+
+Finally, birth status is only one of many factors that may be associated with children’s cognitive and academic development. Although we accounted for maternal education, maternal age at childbirth, and child sex, we didn’t account for other genetic and environmental factors, such as genetic predispositions, parental involvement, access to educational resources, and the home learning environment. For example, children born preterm who receive additional educational support may show different developmental trajectories from those who don’t. Differences in these factors may help explain why children with the same birth status experience different patterns of cognitive development. It would also be worth examining whether the relationship between preterm birth and cognitive development varies depending on the level of educational support children receive.
+
+Overall, our findings suggest that it is important to examine how cognitive and academic performance changes over time rather than focusing only on differences at a single age. Following children born preterm throughout childhood and adolescence may help identify when differences in performance emerge and whether additional educational support may be needed at certain developmental stages.
+
