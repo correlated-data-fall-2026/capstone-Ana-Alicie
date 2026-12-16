@@ -1,5 +1,5 @@
 ---
-title: "Do Preterms Catch Up? A Longitudinal Analysis"
+title: "Do Children Born Preterm Catch Up? A Longitudinal Analysis of Cognitive and Academic Development"
 author: "Ana and Alicie"
 date: '`r format(Sys.Date(), "%B %d, %Y")`'
 format: 
