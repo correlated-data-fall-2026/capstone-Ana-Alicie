@@ -2640,7 +2640,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>Preterm birth, defined as birth before 37 weeks of gestation, has been associated with lower cognitive and academic performance in childhood. A systematic review and meta-analysis of 74 studies found that children born preterm generally had lower cognitive scores and poorer performance in reading and mathematics than children born at term <span class="citation" data-cites="allotey2018cognitive">(<a href="#ref-allotey2018cognitive" role="doc-biblioref"><span class="nocase">Allotey et al.</span> 2018</a>)</span>. Similarly, another meta-analysis of school-aged children found that children born preterm had lower cognitive scores since there is less time in the womb for them to develop, and that greater gestational length and birth weight were associated with higher cognitive scores <span class="citation" data-cites="bhutta2002cognitive">(<a href="#ref-bhutta2002cognitive" role="doc-biblioref">Bhutta et al. 2002</a>)</span>. These findings suggest that preterm birth may be associated with differences in cognitive development later in childhood.</p>
 <p>However, comparing the cognitive skills of different children at one age cannot fully reveal the pattern of cognitive development. Children born preterm who initially have lower scores might catch up with children born at term over time or remain behind. Therefore, it is important to examine how cognitive scores change as children grow older.</p>
-<p>Some previous longitudinal studies have suggested that cognitive development may not follow the same pattern for all children born preterm. For example, Mangin et al. found that although children born very preterm consistently scored lower than children born at term, both groups showed relatively stable cognitive trajectories from ages 4 to 12 <span class="citation" data-cites="mangin2017cognitive">(<a href="#ref-mangin2017cognitive" role="doc-biblioref">Mangin et al. 2017</a>)</span>. Another study found more variation among children born preterm, with some children born preterm improving their cognitive performance relative to their peers over time, while others fell behind <span class="citation" data-cites="staalnacke2015individual">(<a href="#ref-staalnacke2015individual" role="doc-biblioref">Stålnacke et al. 2015</a>)</span>.</p>
+<p>Previous longitudinal studies have suggested that cognitive development may not follow the same pattern for all children born preterm. For example, Mangin et al. found that although children born very preterm consistently scored lower than children born at term, both groups showed relatively stable cognitive trajectories from ages 4 to 12 <span class="citation" data-cites="mangin2017cognitive">(<a href="#ref-mangin2017cognitive" role="doc-biblioref">Mangin et al. 2017</a>)</span>. Another study found more variation among children born preterm, with some children born preterm improving their cognitive performance relative to their peers over time, while others fell behind <span class="citation" data-cites="staalnacke2015individual">(<a href="#ref-staalnacke2015individual" role="doc-biblioref">Stålnacke et al. 2015</a>)</span>.</p>
 <p>Building on these findings, our research question is whether children born preterm experience different trajectories of cognitive development across childhood and adolescence compared with children born at term. Using repeated assessments from the Peabody Individual Achievement Test (PIAT) and the Peabody Picture Vocabulary Test-Revised (PPVT-R), this paper examines how average age-standardized scores in mathematics, reading recognition, reading comprehension, and vocabulary change with age and birth status after accounting for child sex, maternal education, and maternal age at childbirth.</p>
 </section>
 <section id="data" class="level2">
@@ -3453,424 +3453,387 @@ Statistics, US Bureau of. n.d. In <em>The NLSY79 Child/Young Adult Sample: An In
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">    embed-resources: true</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="an">bibliography:</span><span class="co"> Capstone.Library.bib</span></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup, include=FALSE}</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">echo =</span> <span class="cn">FALSE</span>, <span class="at">message=</span><span class="cn">FALSE</span>, <span class="at">warning=</span><span class="cn">FALSE</span>)</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="in">```{r,  echo = FALSE, results = &quot;hide&quot;}</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;cleaning.R&quot;</span>)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tibble)</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(geeM)</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  Preterm birth, defined as birth before 37 weeks of gestation, has been associated with lower cognitive and academic performance in childhood. A systematic review and meta-analysis of 74 studies found that children born preterm generally had lower cognitive scores and poorer performance in reading and mathematics than children born at term <span class="co">[</span><span class="ot">@allotey2018cognitive</span><span class="co">]</span>. Similarly, another meta-analysis of school-aged children found that children born preterm had lower cognitive scores since there is less time in the womb for them to develop, and that greater gestational length and birth weight were associated with higher cognitive scores <span class="co">[</span><span class="ot">@bhutta2002cognitive</span><span class="co">]</span>. These findings suggest that preterm birth may be associated with differences in cognitive development later in childhood.</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  However, comparing the cognitive skills of different children at one age cannot fully reveal the pattern of cognitive development. Children born preterm who initially have lower scores might catch up with children born at term over time or remain behind. Therefore, it is important to examine how cognitive scores change as children grow older.</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  Some previous longitudinal studies have suggested that cognitive development may not follow the same pattern for all children born preterm. For example, Mangin et al. found that although children born very preterm consistently scored lower than children born at term, both groups showed relatively stable cognitive trajectories from ages 4 to 12 <span class="co">[</span><span class="ot">@mangin2017cognitive</span><span class="co">]</span>. Another study found more variation among children born preterm, with some children born preterm improving their cognitive performance relative to their peers over time, while others fell behind <span class="co">[</span><span class="ot">@staalnacke2015individual</span><span class="co">]</span>. </span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  Building on these findings, our research question is whether children born preterm experience different trajectories of cognitive development across childhood and adolescence compared with children born at term. Using repeated assessments from the Peabody Individual Achievement Test (PIAT) and the Peabody Picture Vocabulary Test-Revised (PPVT-R), this paper examines how average age-standardized scores in mathematics, reading recognition, reading comprehension, and vocabulary change with age and birth status after accounting for child sex, maternal education, and maternal age at childbirth. </span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup, include=FALSE}</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">echo =</span> <span class="cn">FALSE</span>, <span class="at">message=</span><span class="cn">FALSE</span>, <span class="at">warning=</span><span class="cn">FALSE</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="in">```{r,  echo = FALSE, results = &quot;hide&quot;}</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;cleaning.R&quot;</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyr)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tibble)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(geeM)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="fu">## Introduction</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>Preterm birth, defined as birth before 37 weeks of gestation, has been associated with lower cognitive and academic performance in childhood. A systematic review and meta-analysis of 74 studies found that children born preterm generally had lower cognitive scores and poorer performance in reading and mathematics than children born at term <span class="co">[</span><span class="ot">@allotey2018cognitive</span><span class="co">]</span>. Similarly, another meta-analysis of school-aged children found that children born preterm had lower cognitive scores since there is less time in the womb for them to develop, and that greater gestational length and birth weight were associated with higher cognitive scores <span class="co">[</span><span class="ot">@bhutta2002cognitive</span><span class="co">]</span>. These findings suggest that preterm birth may be associated with differences in cognitive development later in childhood.</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>However, comparing the cognitive skills of different children at one age cannot fully reveal the pattern of cognitive development. Children born preterm who initially have lower scores might catch up with children born at term over time or remain behind. Therefore, it is important to examine how cognitive scores change as children grow older.</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>Previous longitudinal studies have suggested that cognitive development may not follow the same pattern for all children born preterm. For example, Mangin et al. found that although children born very preterm consistently scored lower than children born at term, both groups showed relatively stable cognitive trajectories from ages 4 to 12 <span class="co">[</span><span class="ot">@mangin2017cognitive</span><span class="co">]</span>. Another study found more variation among children born preterm, with some children born preterm improving their cognitive performance relative to their peers over time, while others fell behind <span class="co">[</span><span class="ot">@staalnacke2015individual</span><span class="co">]</span>.</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>Building on these findings, our research question is whether children born preterm experience different trajectories of cognitive development across childhood and adolescence compared with children born at term. Using repeated assessments from the Peabody Individual Achievement Test (PIAT) and the Peabody Picture Vocabulary Test-Revised (PPVT-R), this paper examines how average age-standardized scores in mathematics, reading recognition, reading comprehension, and vocabulary change with age and birth status after accounting for child sex, maternal education, and maternal age at childbirth.</span>
 <span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data</span></span>
 <span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  This study used data from the National Longitudinal Survey of Youth 1979 Child and Young Adult (NLSY79-CYA) <span class="co">[</span><span class="ot">@nlsy</span><span class="co">]</span>, created by the US Bureau of Labor Statistics, which follows thousands of children born to women who participated in the original NLSY79, a nationally representative survey of young people in the United States. The study tracks these children’s development from childhood into adulthood, including their transition from school to work. Data were collected every two years beginning in 1986. For the longitudinal analysis, the data used was collected between 1986 and 2014, including information on children’s demographics, family background, health and prenatal history, schooling, and cognitive development. </span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  The four outcomes were measures of children’s cognitive and academic performance. The Peabody Individual Achievement Test (PIAT) was used to assess children’s academic performance in mathematics, reading recognition, and reading comprehension. The Peabody Picture Vocabulary Test-Revised (PPVT-R) was used to assess children’s receptive vocabulary, or their ability to understand spoken words. All four scores were standardized by age using national norms, with a mean of 100 and a standard deviation of 15. A child who maintains the same standardized score over time is keeping pace with same-age peers, while an increase or decrease in scores indicates a change in performance relative to those peers.</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  The main predictor was preterm birth status. Children were classified as ‘Preterm’ if they were born before 37 weeks of gestation and as ‘At term’ otherwise. Other predictors included the child’s age at each assessment, sex, maternal education, and maternal age at childbirth. Maternal education was measured by the highest grade the mother had completed by 1986.</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>This study used data from the National Longitudinal Survey of Youth 1979 Child and Young Adult (NLSY79-CYA) <span class="co">[</span><span class="ot">@nlsy</span><span class="co">]</span>, created by the US Bureau of Labor Statistics, which follows thousands of children born to women who participated in the original NLSY79, a nationally representative survey of young people in the United States. The study tracks these children’s development from childhood into adulthood, including their transition from school to work. Data were collected every two years beginning in 1986. For the longitudinal analysis, the data used was collected between 1986 and 2014, including information on children’s demographics, family background, health and prenatal history, schooling, and cognitive development.</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>The four outcomes were measures of children’s cognitive and academic performance. The Peabody Individual Achievement Test (PIAT) was used to assess children’s academic performance in mathematics, reading recognition, and reading comprehension. The Peabody Picture Vocabulary Test-Revised (PPVT-R) was used to assess children’s receptive vocabulary, or their ability to understand spoken words. All four scores were standardized by age using national norms, with a mean of 100 and a standard deviation of 15. A child who maintains the same standardized score over time is keeping pace with same-age peers, while an increase or decrease in scores indicates a change in performance relative to those peers.</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>The main predictor was preterm birth status. Children were classified as ‘Preterm’ if they were born before 37 weeks of gestation and as ‘At term’ otherwise. Other predictors included the child’s age at each assessment, sex, maternal education, and maternal age at childbirth. Maternal education was measured by the highest grade the mother had completed by 1986.</span>
 <span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  For each outcome, the observations with missing values for the test score were removed, birth status, age, sex, maternal education, or maternal age at childbirth. This left 30,511 mathematics observations from 8,086 children, 30,389 reading recognition observations from 8,074 children, 25,984 reading comprehension observations from 7,788 children, and 18,059 vocabulary observations from 8,332 children (Table 1). Within each dataset, observations were sorted by child ID and then by age to ensure that repeated measurements for each child were in chronological order.</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>For each outcome, the observations with missing values for the test score were removed, birth status, age, sex, maternal education, or maternal age at childbirth. This left 30,511 mathematics observations from 8,086 children, 30,389 reading recognition observations from 8,074 children, 25,984 reading comprehension observations from 7,788 children, and 18,059 vocabulary observations from 8,332 children (Table 1). Within each dataset, observations were sorted by child ID and then by age to ensure that repeated measurements for each child were in chronological order.</span>
 <span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo = FALSE, results = &quot;hide&quot;}</span></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>math_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(CPUBID_XRND, age) <span class="sc">%&gt;%</span></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>recog_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(RECOGZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(CPUBID_XRND, age) <span class="sc">%&gt;%</span></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>comp_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(COMPZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(CPUBID_XRND, age) <span class="sc">%&gt;%</span></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>voc_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(PPVTZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(CPUBID_XRND, age) <span class="sc">%&gt;%</span></span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(math_data)</span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(recog_data)</span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(comp_data)</span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(voc_data)</span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(math_data<span class="sc">$</span>CPUBID_XRND)</span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(recog_data<span class="sc">$</span>CPUBID_XRND)</span>
-<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(comp_data<span class="sc">$</span>CPUBID_XRND)</span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(voc_data<span class="sc">$</span>CPUBID_XRND)</span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-datapts</span></span>
-<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: &quot;Number of observations and number of children included in the data analysis, after removing missing values.&quot; </span></span>
-<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>data_table <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
-<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span><span class="st">`</span><span class="at">Outcome</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Number of Observations</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Number of Children</span><span class="st">`</span>,</span>
-<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Mathematics&quot;</span>,<span class="st">&quot;30511&quot;</span>,<span class="st">&quot;8086&quot;</span>,</span>
-<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Reading Recognition&quot;</span>,<span class="st">&quot;30389&quot;</span>, <span class="st">&quot;8074&quot;</span>,</span>
-<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Reading Comprehension&quot;</span>,<span class="st">&quot;25984&quot;</span>, <span class="st">&quot;7788&quot;</span>,</span>
-<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Vocabulary&quot;</span>,<span class="st">&quot;18059&quot;</span>,<span class="st">&quot;8332&quot;</span></span>
-<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>data_table <span class="sc">|&gt;</span> </span>
-<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kbl</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>()</span>
-<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo = FALSE, results = &quot;hide&quot;}</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>math_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(CPUBID_XRND, age) <span class="sc">%&gt;%</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>recog_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(RECOGZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(CPUBID_XRND, age) <span class="sc">%&gt;%</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>comp_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(COMPZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(CPUBID_XRND, age) <span class="sc">%&gt;%</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>voc_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(PPVTZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(CPUBID_XRND, age) <span class="sc">%&gt;%</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(math_data)</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(recog_data)</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(comp_data)</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(voc_data)</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(math_data<span class="sc">$</span>CPUBID_XRND)</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(recog_data<span class="sc">$</span>CPUBID_XRND)</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(comp_data<span class="sc">$</span>CPUBID_XRND)</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a><span class="fu">n_distinct</span>(voc_data<span class="sc">$</span>CPUBID_XRND)</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-datapts</span></span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: &quot;Number of observations and number of children included in the data analysis, after removing missing values.&quot; </span></span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>data_table <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span><span class="st">`</span><span class="at">Outcome</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Number of Observations</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Number of Children</span><span class="st">`</span>,</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Mathematics&quot;</span>,<span class="st">&quot;30511&quot;</span>,<span class="st">&quot;8086&quot;</span>,</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Reading Recognition&quot;</span>,<span class="st">&quot;30389&quot;</span>, <span class="st">&quot;8074&quot;</span>,</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Reading Comprehension&quot;</span>,<span class="st">&quot;25984&quot;</span>, <span class="st">&quot;7788&quot;</span>,</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Vocabulary&quot;</span>,<span class="st">&quot;18059&quot;</span>,<span class="st">&quot;8332&quot;</span></span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>data_table <span class="sc">|&gt;</span> </span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kbl</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>()</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a><span class="sc">\[</span>add figure and explanation<span class="sc">\]</span></span>
 <span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">add figure and explanation</span><span class="co">]</span></span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="fu">## Methods</span></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a><span class="fu">### Model selection</span></span>
 <span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>It cannot be assumed that our data points are independent of one another. Each child was tested several times, and a child who scores high at age 6 is likely to score high again at age 8, so scores from the same child are most likely correlated. One way to account for this correlation is to use Generalized Estimating Equations <span class="co">[</span><span class="ot">@liang1986longitudinal</span><span class="co">]</span>, or GEE for short, which was fit with the R package geeM <span class="co">[</span><span class="ot">@mcdaniel2013geem</span><span class="co">]</span>. R <span class="co">[</span><span class="ot">@rlanguage</span><span class="co">]</span> was used for all data analysis.</span>
 <span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a><span class="fu">## Methods</span></span>
-<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a><span class="fu">### Model selection</span></span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>GEE is an estimating approach to a model when observations of the same individual or unit are naturally correlated. Observations in our data are grouped by each individual child, and the model treats the scores within a cluster as correlated while treating different children as independent. There are two parts in GEE: a mean model, which describes how the average scores are related to the predictors, and a working correlation structure, which is the hypothesized pattern of how the clustered observations relate to one another. The term “working” describes a correlations structure that must not necessarily be correct.</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>GEE was chosen as the method to calculate our research question because the research question asks about the overall population average, which is what GEE answers, and not each individual&#39;s average, which, if that was the case, another method should have been used. One of the biggest advantages of using GEE is that it requires very few assumptions. The mean model must be correct, and robust standard errors remain valid even if the working correlation is misspecified.</span>
 <span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>  It cannot be assumed that our data points are independent of one another. Each child was tested several times, and a child who scores high at age 6 is likely to score high again at age 8, so scores from the same child are most likely correlated. One way to account for this correlation is to use Generalized Estimating Equations <span class="co">[</span><span class="ot">@liang1986longitudinal</span><span class="co">]</span>, or GEE for short, which was fit with the R package geeM <span class="co">[</span><span class="ot">@mcdaniel2013geem</span><span class="co">]</span>. R <span class="co">[</span><span class="ot">@rlanguage</span><span class="co">]</span> was used for all data analysis.</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a><span class="fu">### Mean Models</span></span>
 <span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>  GEE is an estimating approach to a model when observations of the same individual or unit are naturally correlated. Observations in our data are grouped by each individual child, and the model treats the scores within a cluster as correlated while treating different children as independent. There are two parts in GEE: a mean model, which describes how the average scores are related to the predictors, and a working correlation structure, which is the hypothesized pattern of how the clustered observations relate to one another. The term “working” describes a correlations structure that must not necessarily be correct.</span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>Each of the four outcomes had the same predictors.</span>
 <span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>  GEE was chosen as the method to calculate our research question because the research question asks about the overall population average, which is what GEE answers, and not each individual&#39;s average, which, if that was the case, another method should have been used. One of the biggest advantages of using GEE is that it requires very few assumptions. The mean model must be correct, and robust standard errors remain valid even if the working correlation is misspecified.</span>
-<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a><span class="fu">### Mean Models</span></span>
-<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>  Each of the four outcomes had the same predictors.</span>
-<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>\begin{aligned}</span>
-<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>E<span class="co">[</span><span class="ot">\text{Math}</span><span class="co">]</span> &amp;= \beta_0 + \beta_1\,\text{Preterm} + \beta_2\,\text{Age} + \beta_3\,(\text{Preterm} \times \text{Age}) </span>
-<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span>\beta_4\,\text{Female} + \beta_5\,\text{MatEd}+ \beta_6\,\text{MatAge} <span class="sc">\\</span><span class="co">[</span><span class="ot">6pt</span><span class="co">]</span></span>
-<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>E<span class="co">[</span><span class="ot">\text{Recognition}</span><span class="co">]</span> &amp;= \beta_0 + \beta_1\,\text{Preterm} + \beta_2\,\text{Age} + \beta_3\,(\text{Preterm} \times \text{Age}) </span>
-<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>+\beta_4\,\text{Female} + \beta_5\,\text{MatEd} + \beta_6\,\text{MatAge} <span class="sc">\\</span><span class="co">[</span><span class="ot">6pt</span><span class="co">]</span></span>
-<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>E<span class="co">[</span><span class="ot">\text{Comprehension}</span><span class="co">]</span> &amp;= \beta_0 + \beta_1\,\text{Preterm} + \beta_2\,\text{Age} + \beta_3\,(\text{Preterm} \times \text{Age}) </span>
-<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a> +\beta_4\,\text{Female} + \beta_5\,\text{MatEd} + \beta_6\,\text{MatAge} <span class="sc">\\</span><span class="co">[</span><span class="ot">6pt</span><span class="co">]</span></span>
-<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>E<span class="co">[</span><span class="ot">\text{Vocabulary}</span><span class="co">]</span> &amp;= \beta_0 + \beta_1\,\text{Preterm} + \beta_2\,\text{Age} + \beta_3\,(\text{Preterm} \times \text{Age}) </span>
-<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a> +\beta_4\,\text{Female} + \beta_5\,\text{MatEd} + \beta_6\,\text{MatAge}</span>
-<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>\end{aligned}</span>
-<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a>$$</span>
-<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>  Birth status is a categorical predictor (each child is ‘Preterm’ or ‘At term&#39;, the latter being our reference level), as well as Sex (biological sex is either ‘Male’ or ‘Female’, with &#39;Male&#39; as our reference level). Age is measured in years and treated as continuous, maternal education is the highest grade the mother had completed by 1986, and maternal age is the mother&#39;s age at the child&#39;s birth.</span>
-<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>  The term &#39;Preterm x Age&#39; includes the separate effects of birth status and age, plus their interaction, which allows the slopes of the lines based on birth status to differ. The models are linear because the four outcomes are continuous scores. The relationship between age and the score was treated as a straight line. </span>
-<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>  The predictors ‘Sex’, ‘Maternal education’ and ‘Maternal age’ were used as control variables  because each is related to both preterm birth and children&#39;s test scores. For example, less educated mothers might be more likely to give birth early, and their children might tend to score lower <span class="co">[</span><span class="ot">@bhutta2002cognitive</span><span class="co">]</span>. Not including these variables could  make preterm birth look responsible for differences that come from family background.</span>
-<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>\begin{aligned}</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>E<span class="co">[</span><span class="ot">\text{Math}</span><span class="co">]</span> &amp;= \beta_0 + \beta_1\,\text{Preterm} + \beta_2\,\text{Age} + \beta_3\,(\text{Preterm} \times \text{Age}) </span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span>\beta_4\,\text{Female} + \beta_5\,\text{MatEd}+ \beta_6\,\text{MatAge} <span class="sc">\\</span><span class="co">[</span><span class="ot">6pt</span><span class="co">]</span></span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>E<span class="co">[</span><span class="ot">\text{Recognition}</span><span class="co">]</span> &amp;= \beta_0 + \beta_1\,\text{Preterm} + \beta_2\,\text{Age} + \beta_3\,(\text{Preterm} \times \text{Age}) </span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>+\beta_4\,\text{Female} + \beta_5\,\text{MatEd} + \beta_6\,\text{MatAge} <span class="sc">\\</span><span class="co">[</span><span class="ot">6pt</span><span class="co">]</span></span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>E<span class="co">[</span><span class="ot">\text{Comprehension}</span><span class="co">]</span> &amp;= \beta_0 + \beta_1\,\text{Preterm} + \beta_2\,\text{Age} + \beta_3\,(\text{Preterm} \times \text{Age}) </span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a> +\beta_4\,\text{Female} + \beta_5\,\text{MatEd} + \beta_6\,\text{MatAge} <span class="sc">\\</span><span class="co">[</span><span class="ot">6pt</span><span class="co">]</span></span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>E<span class="co">[</span><span class="ot">\text{Vocabulary}</span><span class="co">]</span> &amp;= \beta_0 + \beta_1\,\text{Preterm} + \beta_2\,\text{Age} + \beta_3\,(\text{Preterm} \times \text{Age}) </span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a> +\beta_4\,\text{Female} + \beta_5\,\text{MatEd} + \beta_6\,\text{MatAge}</span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>\end{aligned}</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>Birth status is a categorical predictor (each child is ‘Preterm’ or ‘At term&#39;, the latter being our reference level), as well as Sex (biological sex is either ‘Male’ or ‘Female’, with &#39;Male&#39; as our reference level). Age is measured in years and treated as continuous, maternal education is the highest grade the mother had completed by 1986, and maternal age is the mother&#39;s age at the child&#39;s birth.</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>The term &#39;Preterm x Age&#39; includes the separate effects of birth status and age, plus their interaction, which allows the slopes of the lines based on birth status to differ. The models are linear because the four outcomes are continuous scores. The relationship between age and the score was treated as a straight line.</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>The predictors ‘Sex’, ‘Maternal education’ and ‘Maternal age’ were used as control variables because each is related to both preterm birth and children&#39;s test scores. For example, less educated mothers might be more likely to give birth early, and their children might tend to score lower <span class="co">[</span><span class="ot">@bhutta2002cognitive</span><span class="co">]</span>. Not including these variables could make preterm birth look responsible for differences that come from family background.</span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working Correlation Structures</span></span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>The three working correlations tested for all the four models are:</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Independence: assumes independence in all scores, like in ordinary linear regression.</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Exchangeable: assumes any two scores of the same child are equally correlated, no matter how far apart in time.</span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>First Order Autoregressive (AR(1)): assumes that scores by the same child that are taken closer in time are more correlated than scores of tests taken far apart.</span>
 <span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working Correlation Structures</span></span>
-<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>  The three working correlations tested for all the four models are:</span>
-<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Independence: assumes independence in all scores, like in ordinary linear regression.</span>
-<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>Exchangeable: assumes any two scores of the same child are equally correlated, no matter how far apart in time. </span>
-<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a><span class="ss">* </span>First Order Autoregressive (AR(1)): assumes that scores by the same child that are taken closer in time are more correlated than scores of tests taken far apart. </span>
-<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo = FALSE, results = &quot;hide&quot;}</span></span>
-<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a><span class="co">#data for math</span></span>
-<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>math_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
-<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)<span class="sc">%&gt;%</span></span>
-<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
-<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a><span class="co">#possible corstrs</span></span>
-<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>math_model_indep <span class="ot">&lt;-</span> math_data <span class="sc">%&gt;%</span> </span>
-<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(MATHZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;independence&#39;</span>)</span>
-<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(math_model_indep) </span>
-<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>math_model_ar1 <span class="ot">&lt;-</span> math_data <span class="sc">%&gt;%</span> </span>
-<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(MATHZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;ar1&#39;</span>)</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo = FALSE, results = &quot;hide&quot;}</span></span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a><span class="co">#data for math</span></span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>math_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)<span class="sc">%&gt;%</span></span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a><span class="co">#possible corstrs</span></span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>math_model_indep <span class="ot">&lt;-</span> math_data <span class="sc">%&gt;%</span> </span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(MATHZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;independence&#39;</span>)</span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(math_model_indep) </span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>math_model_ar1 <span class="ot">&lt;-</span> math_data <span class="sc">%&gt;%</span> </span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(MATHZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;ar1&#39;</span>)</span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(math_model_ar1) </span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a>math_model_exch <span class="ot">&lt;-</span> math_data <span class="sc">%&gt;%</span> </span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(MATHZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;exchangeable&#39;</span>)</span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(math_model_exch) </span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(math_model_ar1) </span>
-<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>math_model_exch <span class="ot">&lt;-</span> math_data <span class="sc">%&gt;%</span> </span>
-<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(MATHZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;exchangeable&#39;</span>)</span>
-<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(math_model_exch) </span>
-<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo = FALSE, results = &quot;hide&quot;}</span></span>
-<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a><span class="co">#data for reading recognition</span></span>
-<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>recog_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
-<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(RECOGZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)<span class="sc">%&gt;%</span></span>
-<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
-<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a><span class="co">#possible corstrs</span></span>
-<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a>recog_model_indep <span class="ot">&lt;-</span> recog_data <span class="sc">%&gt;%</span> </span>
-<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(RECOGZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;independence&#39;</span>)</span>
-<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(recog_model_indep) </span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo = FALSE, results = &quot;hide&quot;}</span></span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a><span class="co">#data for reading recognition</span></span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>recog_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(RECOGZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)<span class="sc">%&gt;%</span></span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a><span class="co">#possible corstrs</span></span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>recog_model_indep <span class="ot">&lt;-</span> recog_data <span class="sc">%&gt;%</span> </span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(RECOGZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;independence&#39;</span>)</span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(recog_model_indep) </span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>recog_model_ar1 <span class="ot">&lt;-</span> recog_data <span class="sc">%&gt;%</span> </span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(RECOGZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;ar1&#39;</span>)</span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(recog_model_ar1) </span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>recog_model_exch <span class="ot">&lt;-</span> recog_data <span class="sc">%&gt;%</span> </span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(RECOGZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;exchangeable&#39;</span>)</span>
 <span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>recog_model_ar1 <span class="ot">&lt;-</span> recog_data <span class="sc">%&gt;%</span> </span>
-<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(RECOGZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;ar1&#39;</span>)</span>
-<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(recog_model_ar1) </span>
-<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>recog_model_exch <span class="ot">&lt;-</span> recog_data <span class="sc">%&gt;%</span> </span>
-<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(RECOGZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;exchangeable&#39;</span>)</span>
-<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(recog_model_exch) </span>
-<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo = FALSE, results = &quot;hide&quot;}</span></span>
-<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a><span class="co">#data for reading comprehension</span></span>
-<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>comp_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
-<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(COMPZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)<span class="sc">%&gt;%</span></span>
-<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
-<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a><span class="co">#possible corstrs</span></span>
-<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>comp_model_indep <span class="ot">&lt;-</span> comp_data <span class="sc">%&gt;%</span> </span>
-<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(COMPZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;independence&#39;</span>)</span>
-<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(comp_model_indep) </span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(recog_model_exch) </span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo = FALSE, results = &quot;hide&quot;}</span></span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a><span class="co">#data for reading comprehension</span></span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>comp_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(COMPZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)<span class="sc">%&gt;%</span></span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a><span class="co">#possible corstrs</span></span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>comp_model_indep <span class="ot">&lt;-</span> comp_data <span class="sc">%&gt;%</span> </span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(COMPZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;independence&#39;</span>)</span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(comp_model_indep) </span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a>comp_model_ar1 <span class="ot">&lt;-</span> comp_data <span class="sc">%&gt;%</span> </span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(COMPZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;ar1&#39;</span>)</span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(comp_model_ar1) </span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>comp_model_exch <span class="ot">&lt;-</span> comp_data <span class="sc">%&gt;%</span> </span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(COMPZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;exchangeable&#39;</span>)</span>
 <span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a>comp_model_ar1 <span class="ot">&lt;-</span> comp_data <span class="sc">%&gt;%</span> </span>
-<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(COMPZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;ar1&#39;</span>)</span>
-<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(comp_model_ar1) </span>
-<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>comp_model_exch <span class="ot">&lt;-</span> comp_data <span class="sc">%&gt;%</span> </span>
-<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(COMPZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;exchangeable&#39;</span>)</span>
-<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(comp_model_exch)</span>
-<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo = FALSE, results = &quot;hide&quot;}</span></span>
-<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a><span class="co">#data for vocabulary</span></span>
-<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a>voc_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
-<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(PPVTZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)<span class="sc">%&gt;%</span></span>
-<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
-<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a><span class="co">#possible corstrs</span></span>
-<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a>voc_model_indep <span class="ot">&lt;-</span> voc_data <span class="sc">%&gt;%</span> </span>
-<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(PPVTZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;independence&#39;</span>)</span>
-<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-243"><a href="#cb1-243" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(voc_model_indep) </span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(comp_model_exch)</span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo = FALSE, results = &quot;hide&quot;}</span></span>
+<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a><span class="co">#data for vocabulary</span></span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a>voc_data <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(PPVTZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)<span class="sc">%&gt;%</span></span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>()</span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a><span class="co">#possible corstrs</span></span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a>voc_model_indep <span class="ot">&lt;-</span> voc_data <span class="sc">%&gt;%</span> </span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(PPVTZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;independence&#39;</span>)</span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(voc_model_indep) </span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a>voc_model_ar1 <span class="ot">&lt;-</span> voc_data <span class="sc">%&gt;%</span> </span>
+<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(PPVTZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;ar1&#39;</span>)</span>
+<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(voc_model_ar1) </span>
+<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a>voc_model_exch <span class="ot">&lt;-</span> voc_data <span class="sc">%&gt;%</span> </span>
+<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(PPVTZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-243"><a href="#cb1-243" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;exchangeable&#39;</span>)</span>
 <span id="cb1-244"><a href="#cb1-244" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-245"><a href="#cb1-245" aria-hidden="true" tabindex="-1"></a>voc_model_ar1 <span class="ot">&lt;-</span> voc_data <span class="sc">%&gt;%</span> </span>
-<span id="cb1-246"><a href="#cb1-246" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(PPVTZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-247"><a href="#cb1-247" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;ar1&#39;</span>)</span>
-<span id="cb1-248"><a href="#cb1-248" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(voc_model_ar1) </span>
-<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a>voc_model_exch <span class="ot">&lt;-</span> voc_data <span class="sc">%&gt;%</span> </span>
-<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geem</span>(PPVTZ <span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-253"><a href="#cb1-253" aria-hidden="true" tabindex="-1"></a>       <span class="at">data =</span> ., <span class="at">id =</span> CPUBID_XRND, <span class="at">corstr =</span> <span class="st">&#39;exchangeable&#39;</span>)</span>
-<span id="cb1-254"><a href="#cb1-254" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-255"><a href="#cb1-255" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(voc_model_exch)</span>
+<span id="cb1-245"><a href="#cb1-245" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(voc_model_exch)</span>
+<span id="cb1-246"><a href="#cb1-246" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-247"><a href="#cb1-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-248"><a href="#cb1-248" aria-hidden="true" tabindex="-1"></a>To choose between structures, the model-based standard errors were compared with the robust standard errors. A small gap between the two means the correlation structure is closer to the truth. For each of the working correlation structures, the percentage difference between the two standard errors of each coefficient was calculated and then averaged across all the coefficients in the model (Table 2). The structure with the smallest average difference was selected.</span>
+<span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo = FALSE, results = &quot;hide&quot;}</span></span>
+<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a><span class="co"># Each percent difference was manually calculated, for all coefficients for all possible correlation structures for the four outcome models</span></span>
+<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a><span class="co"># An example calculation is for the math model using &#39;independence&#39;corstr, we have the GA-catPreterm (a preterm child) model SE equal to 0.57680 and a robust SE equal to 0.86150. We subtracted the robust by the model SE and divided over the robust SE, and got the absolute value to get a percentage difference</span></span>
+<span id="cb1-253"><a href="#cb1-253" aria-hidden="true" tabindex="-1"></a><span class="fu">abs</span>((<span class="fl">0.86150</span><span class="sc">-</span> <span class="fl">0.57680</span>)<span class="sc">/</span><span class="fl">0.57680</span>)</span>
+<span id="cb1-254"><a href="#cb1-254" aria-hidden="true" tabindex="-1"></a><span class="co">#We did this calculation for all predictor estimates for the independence corstr, and got an average of 45.2% difference between model and robust SE, which means this corstr is far from the truth</span></span>
+<span id="cb1-255"><a href="#cb1-255" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-256"><a href="#cb1-256" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-257"><a href="#cb1-257" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-258"><a href="#cb1-258" aria-hidden="true" tabindex="-1"></a>  To choose between structures, the model-based standard errors were compared with the robust standard errors. A small gap between the two means the correlation structure is closer to the truth. For each of the working correlation structures, the percentage difference between the two standard errors of each coefficient was calculated and then averaged across all the coefficients in the model (Table 2). The structure with the smallest average difference was selected. </span>
-<span id="cb1-259"><a href="#cb1-259" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-260"><a href="#cb1-260" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo = FALSE, results = &quot;hide&quot;}</span></span>
-<span id="cb1-261"><a href="#cb1-261" aria-hidden="true" tabindex="-1"></a><span class="co"># Each percent difference was manually calculated, for all coefficients for all possible correlation structures for the four outcome models</span></span>
-<span id="cb1-262"><a href="#cb1-262" aria-hidden="true" tabindex="-1"></a><span class="co"># An example calculation is for the math model using &#39;independence&#39;corstr, we have the GA-catPreterm (a preterm child) model SE equal to 0.57680 and a robust SE equal to 0.86150. We subtracted the robust by the model SE and divided over the robust SE, and got the absolute value to get a percentage difference</span></span>
-<span id="cb1-263"><a href="#cb1-263" aria-hidden="true" tabindex="-1"></a><span class="fu">abs</span>((<span class="fl">0.86150</span><span class="sc">-</span> <span class="fl">0.57680</span>)<span class="sc">/</span><span class="fl">0.57680</span>)</span>
-<span id="cb1-264"><a href="#cb1-264" aria-hidden="true" tabindex="-1"></a><span class="co">#We did this calculation for all predictor estimates for the independence corstr, and got an average of 45.2% difference between model and robust SE, which means this corstr is far from the truth</span></span>
-<span id="cb1-265"><a href="#cb1-265" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-266"><a href="#cb1-266" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-267"><a href="#cb1-267" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-268"><a href="#cb1-268" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-269"><a href="#cb1-269" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-272"><a href="#cb1-272" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-273"><a href="#cb1-273" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-corstr</span></span>
-<span id="cb1-274"><a href="#cb1-274" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: &quot;Average percentage difference between model-based and robust standard errors for each working correlation structure. Lower values indicate a better fit; the selected structure for each outcome is in bold.&quot;</span></span>
-<span id="cb1-275"><a href="#cb1-275" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-260"><a href="#cb1-260" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-261"><a href="#cb1-261" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-corstr</span></span>
+<span id="cb1-262"><a href="#cb1-262" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: &quot;Average percentage difference between model-based and robust standard errors for each working correlation structure. Lower values indicate a better fit; the selected structure for each outcome is in bold.&quot;</span></span>
+<span id="cb1-263"><a href="#cb1-263" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-264"><a href="#cb1-264" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-265"><a href="#cb1-265" aria-hidden="true" tabindex="-1"></a>corr_table <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb1-266"><a href="#cb1-266" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>Outcome,    <span class="sc">~</span>Independence, <span class="sc">~</span>Exchangeable, <span class="sc">~</span>AR1,</span>
+<span id="cb1-267"><a href="#cb1-267" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Math&quot;</span>,  <span class="st">&quot;45.2%&quot;</span>,   <span class="st">&quot;5.6%&quot;</span>,<span class="st">&quot;10.5%&quot;</span>, </span>
+<span id="cb1-268"><a href="#cb1-268" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Reading Recognition&quot;</span>,<span class="st">&quot;39.4%&quot;</span>,   <span class="st">&quot;10.1%&quot;</span>, <span class="st">&quot;3.6%&quot;</span>, </span>
+<span id="cb1-269"><a href="#cb1-269" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Reading Comprehension&quot;</span>,<span class="st">&quot;36.5%&quot;</span>,  <span class="st">&quot;5.4%&quot;</span>,<span class="st">&quot;8.4%&quot;</span>, </span>
+<span id="cb1-270"><a href="#cb1-270" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Vocabulary&quot;</span>, <span class="st">&quot;22.5%&quot;</span>,  <span class="st">&quot;5.7%&quot;</span>, <span class="st">&quot;5.3%&quot;</span>, </span>
+<span id="cb1-271"><a href="#cb1-271" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-272"><a href="#cb1-272" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-273"><a href="#cb1-273" aria-hidden="true" tabindex="-1"></a>corr_table <span class="sc">|&gt;</span> </span>
+<span id="cb1-274"><a href="#cb1-274" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kbl</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb1-275"><a href="#cb1-275" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>()</span>
 <span id="cb1-276"><a href="#cb1-276" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-277"><a href="#cb1-277" aria-hidden="true" tabindex="-1"></a>corr_table <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
-<span id="cb1-278"><a href="#cb1-278" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>Outcome,    <span class="sc">~</span>Independence, <span class="sc">~</span>Exchangeable, <span class="sc">~</span>AR1,</span>
-<span id="cb1-279"><a href="#cb1-279" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Math&quot;</span>,  <span class="st">&quot;45.2%&quot;</span>,   <span class="st">&quot;5.6%&quot;</span>,<span class="st">&quot;10.5%&quot;</span>, </span>
-<span id="cb1-280"><a href="#cb1-280" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Reading Recognition&quot;</span>,<span class="st">&quot;39.4%&quot;</span>,   <span class="st">&quot;10.1%&quot;</span>, <span class="st">&quot;3.6%&quot;</span>, </span>
-<span id="cb1-281"><a href="#cb1-281" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Reading Comprehension&quot;</span>,<span class="st">&quot;36.5%&quot;</span>,  <span class="st">&quot;5.4%&quot;</span>,<span class="st">&quot;8.4%&quot;</span>, </span>
-<span id="cb1-282"><a href="#cb1-282" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Vocabulary&quot;</span>, <span class="st">&quot;22.5%&quot;</span>,  <span class="st">&quot;5.7%&quot;</span>, <span class="st">&quot;5.3%&quot;</span>, </span>
-<span id="cb1-283"><a href="#cb1-283" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-277"><a href="#cb1-277" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-278"><a href="#cb1-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-279"><a href="#cb1-279" aria-hidden="true" tabindex="-1"></a>This resulted in an exchangeable structure for Math (5.6%) and Reading comprehension (5.4%), and an AR(1) structure for Reading Recognition (3.6%) and Vocabulary (5.3%).</span>
+<span id="cb1-280"><a href="#cb1-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-281"><a href="#cb1-281" aria-hidden="true" tabindex="-1"></a>The p values were based on robust standard errors using a significance level of 0.05. The models chosen were checked with residual plots. If a model is appropriate, residuals plotted against the predicted values should be centered around zero and have no curve or trend.</span>
+<span id="cb1-282"><a href="#cb1-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-283"><a href="#cb1-283" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results</span></span>
 <span id="cb1-284"><a href="#cb1-284" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-285"><a href="#cb1-285" aria-hidden="true" tabindex="-1"></a>corr_table <span class="sc">|&gt;</span> </span>
-<span id="cb1-286"><a href="#cb1-286" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kbl</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb1-287"><a href="#cb1-287" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>()</span>
-<span id="cb1-288"><a href="#cb1-288" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-289"><a href="#cb1-289" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-290"><a href="#cb1-290" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-291"><a href="#cb1-291" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-292"><a href="#cb1-292" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-293"><a href="#cb1-293" aria-hidden="true" tabindex="-1"></a>  This resulted in an exchangeable structure for Math (5.6%) and Reading comprehension (5.4%), and an AR(1) structure for Reading Recognition (3.6%) and Vocabulary (5.3%). </span>
+<span id="cb1-285"><a href="#cb1-285" aria-hidden="true" tabindex="-1"></a>The estimated correlations show that repeated scores from the same child are strongly related. Using an exchangeable correlation structure, any two math scores from the same child have a correlation of about 0.54 and any two reading comprehension scores have a correlation of about 0.51 (Table 3). Using an AR(1) correlation structure, consecutive reading recognition scores (two years apart) have a correlation of around 0.70, and this value drops exponentially as the tests are compared with a test more distant in time. Consecutive vocabulary scores have a correlation of 0.60.</span>
+<span id="cb1-286"><a href="#cb1-286" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-289"><a href="#cb1-289" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-290"><a href="#cb1-290" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-corr</span></span>
+<span id="cb1-291"><a href="#cb1-291" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: &quot;Estimated correlation between two scores from the same child, and how they differ by time, under the chosen working correlation structure for each outcome.&quot;</span></span>
+<span id="cb1-292"><a href="#cb1-292" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-293"><a href="#cb1-293" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-294"><a href="#cb1-294" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-295"><a href="#cb1-295" aria-hidden="true" tabindex="-1"></a>  The p values were based on robust standard errors using a significance level of 0.05. The models chosen were checked with residual plots. If a model is appropriate, residuals plotted against the predicted values should be centered around zero and have no curve or trend.</span>
-<span id="cb1-296"><a href="#cb1-296" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-297"><a href="#cb1-297" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-298"><a href="#cb1-298" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-299"><a href="#cb1-299" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results</span></span>
-<span id="cb1-300"><a href="#cb1-300" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-301"><a href="#cb1-301" aria-hidden="true" tabindex="-1"></a>  The estimated correlations show that repeated scores from the same child are strongly related. Using an exchangeable correlation structure, any two math scores from the same child have a correlation of about 0.54 and any two reading comprehension scores have a correlation of about 0.51 (Table 3). Using an AR(1) correlation structure, consecutive reading recognition scores (two years apart) have a correlation of around 0.70, and this value drops exponentially as the tests are compared with a test more distant in time. Consecutive vocabulary scores have a correlation of 0.60. </span>
-<span id="cb1-302"><a href="#cb1-302" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb1-303"><a href="#cb1-303" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb1-304"><a href="#cb1-304" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-307"><a href="#cb1-307" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-308"><a href="#cb1-308" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-corr</span></span>
-<span id="cb1-309"><a href="#cb1-309" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: &quot;Estimated correlation between two scores from the same child, and how they differ by time, under the chosen working correlation structure for each outcome.&quot;</span></span>
-<span id="cb1-310"><a href="#cb1-310" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-311"><a href="#cb1-311" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-312"><a href="#cb1-312" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-313"><a href="#cb1-313" aria-hidden="true" tabindex="-1"></a>corr_est_table <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
-<span id="cb1-314"><a href="#cb1-314" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>Outcome,<span class="sc">~</span>Structure,<span class="sc">~</span><span class="st">`</span><span class="at">2 years apart</span><span class="st">`</span>,<span class="sc">~</span><span class="st">`</span><span class="at">4 years apart</span><span class="st">`</span>,<span class="sc">~</span><span class="st">`</span><span class="at">6 years apart</span><span class="st">`</span>,</span>
-<span id="cb1-315"><a href="#cb1-315" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Math&quot;</span>,<span class="st">&quot;Exchangeable&quot;</span>, <span class="st">&quot;0.54&quot;</span>,<span class="st">&quot;0.54&quot;</span>,<span class="st">&quot;0.54&quot;</span>,</span>
-<span id="cb1-316"><a href="#cb1-316" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Reading Recognition&quot;</span>,<span class="st">&quot;AR1&quot;</span>,<span class="st">&quot;0.70&quot;</span>,<span class="st">&quot;0.50&quot;</span>, <span class="st">&quot;0.35&quot;</span>,</span>
-<span id="cb1-317"><a href="#cb1-317" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Reading Comprehension&quot;</span>, <span class="st">&quot;Exchangeable&quot;</span>, <span class="st">&quot;0.51&quot;</span>,<span class="st">&quot;0.51&quot;</span>,<span class="st">&quot;0.51&quot;</span>,</span>
-<span id="cb1-318"><a href="#cb1-318" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Vocabulary&quot;</span>,<span class="st">&quot;AR1&quot;</span>,<span class="st">&quot;0.60&quot;</span>,<span class="st">&quot;0.36&quot;</span>,<span class="st">&quot;0.21&quot;</span></span>
-<span id="cb1-319"><a href="#cb1-319" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-320"><a href="#cb1-320" aria-hidden="true" tabindex="-1"></a>corr_est_table <span class="sc">|&gt;</span> </span>
-<span id="cb1-321"><a href="#cb1-321" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kbl</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb1-322"><a href="#cb1-322" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>()</span>
-<span id="cb1-323"><a href="#cb1-323" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-324"><a href="#cb1-324" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-325"><a href="#cb1-325" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-326"><a href="#cb1-326" aria-hidden="true" tabindex="-1"></a> </span>
-<span id="cb1-327"><a href="#cb1-327" aria-hidden="true" tabindex="-1"></a> </span>
-<span id="cb1-328"><a href="#cb1-328" aria-hidden="true" tabindex="-1"></a>  The final models for each outcome was used to assess whether preterm and at term children follow different developmental trajectories.  For all four outcomes, the Preterm*age interaction was small and not statistically significant (Table 4). Therefore there is no significant evidence that preterm children catch up or fall further behind at term children during their childhood and adolescence, so their predicted trajectories for the different birth status groups are roughly parallel for all the four outcomes.</span>
-<span id="cb1-329"><a href="#cb1-329" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb1-330"><a href="#cb1-330" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb1-333"><a href="#cb1-333" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-334"><a href="#cb1-334" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-coef</span></span>
-<span id="cb1-335"><a href="#cb1-335" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: &quot;Coefficient estimates from the final model for each outcome.* p &lt; 0.05&quot;</span></span>
-<span id="cb1-336"><a href="#cb1-336" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-337"><a href="#cb1-337" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-338"><a href="#cb1-338" aria-hidden="true" tabindex="-1"></a><span class="co">#TABLES</span></span>
-<span id="cb1-339"><a href="#cb1-339" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-340"><a href="#cb1-340" aria-hidden="true" tabindex="-1"></a>coef_table <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
-<span id="cb1-341"><a href="#cb1-341" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>Term,<span class="sc">~</span>Math,<span class="sc">~</span><span class="st">`</span><span class="at">Reading Recognition</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Reading Comprehension</span><span class="st">`</span>, <span class="sc">~</span>Vocabulary,</span>
-<span id="cb1-342"><a href="#cb1-342" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Correlation structure&quot;</span>,<span class="st">&quot;Exchangeable&quot;</span>,<span class="st">&quot;AR1&quot;</span>,<span class="st">&quot;Exchangeable&quot;</span>,<span class="st">&quot;AR1&quot;</span>,</span>
-<span id="cb1-343"><a href="#cb1-343" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Preterm&quot;</span>,<span class="st">&quot;-0.72&quot;</span>,<span class="st">&quot;-1.92*&quot;</span>,<span class="st">&quot;-1.47&quot;</span>,<span class="st">&quot;-0.30&quot;</span>,</span>
-<span id="cb1-344"><a href="#cb1-344" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Age (years)&quot;</span>,<span class="st">&quot;0.13*&quot;</span>,<span class="st">&quot;-0.32*&quot;</span>,<span class="st">&quot;-1.42*&quot;</span>,<span class="st">&quot;0.86*&quot;</span>,</span>
-<span id="cb1-345"><a href="#cb1-345" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Preterm*Age&quot;</span>,<span class="st">&quot;-0.05&quot;</span>,<span class="st">&quot;0.04&quot;</span>,<span class="st">&quot;0.06&quot;</span>,<span class="st">&quot;-0.12&quot;</span>,</span>
-<span id="cb1-346"><a href="#cb1-346" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Female&quot;</span>,<span class="st">&quot;-0.42&quot;</span>,<span class="st">&quot;2.33*&quot;</span>,<span class="st">&quot;1.47*&quot;</span>,<span class="st">&quot;0.36&quot;</span>,</span>
-<span id="cb1-347"><a href="#cb1-347" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Maternal education&quot;</span>, <span class="st">&quot;1.80*&quot;</span>,<span class="st">&quot;1.93*&quot;</span>,<span class="st">&quot;1.76*&quot;</span>,<span class="st">&quot;3.02*&quot;</span>,</span>
-<span id="cb1-348"><a href="#cb1-348" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Maternal age at birth&quot;</span>,<span class="st">&quot;0.35*&quot;</span>,<span class="st">&quot;0.23*&quot;</span>,<span class="st">&quot;0.06*&quot;</span>,<span class="st">&quot;0.26*&quot;</span></span>
-<span id="cb1-349"><a href="#cb1-349" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-350"><a href="#cb1-350" aria-hidden="true" tabindex="-1"></a>coef_table <span class="sc">|&gt;</span> </span>
-<span id="cb1-351"><a href="#cb1-351" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kbl</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb1-352"><a href="#cb1-352" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>()</span>
-<span id="cb1-353"><a href="#cb1-353" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-354"><a href="#cb1-354" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-355"><a href="#cb1-355" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-356"><a href="#cb1-356" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-357"><a href="#cb1-357" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-358"><a href="#cb1-358" aria-hidden="true" tabindex="-1"></a>  Although the gap did not change with age, for all four tests preterm children scored lower than at term. In math, preterm children scored 0.7 less than at term children, in reading comprehension this difference was 1.5 points less and in vocabulary it was 0.3 points less, but none of these differences were statistically significant (p = 0.30, p = 0.09, and p = 0.77, respectively). In reading recognition, however, there was significant evidence that preterm children scored about 1.9 points lower than at term children. These results show smaller gaps than described in other research papers <span class="co">[</span><span class="ot">@allotey2018cognitive; @bhutta2002cognitive</span><span class="co">]</span>, and is likely because most likely the preterm children were moderate to late preterm, rather than extremely preterm children, which would possibly lead to more extreme results <span class="co">[</span><span class="ot">@mangin2017cognitive</span><span class="co">]</span>.</span>
-<span id="cb1-359"><a href="#cb1-359" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-360"><a href="#cb1-360" aria-hidden="true" tabindex="-1"></a>  Other interesting findings from the models show that maternal education was significant for all outcomes, and associated with scores of about 1.8 points higher per year of education in math, 1.9 in reading recognition, 1.8 in reading comprehension and 3.0 in vocabulary (all p values &lt;0.001). Comparing children whose mother attended college and not, the point difference could range between around 7 to 12 points, which is much larger than the preterm gap. Mothers who conceived when older had their children score higher on every test (all p values &lt; 0.01), and girls scored significantly higher than boys in reading recognition (2.9 additional points, p &lt;0.001) and in reading comprehension (1.5 additional points, p &lt;0.001), with no significant sex difference in math or vocabulary.</span>
-<span id="cb1-361"><a href="#cb1-361" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-362"><a href="#cb1-362" aria-hidden="true" tabindex="-1"></a>  The residual plots for the four final models are shown in Figure 2. For all four outcomes, the residuals are centered around zero across most of the range of predicted values, and the smoothed trend stays roughly horizontal and around zero for the most part, which agrees with the linear mean models proposed. The exception is at the lowest predicted scores, where in every panel the line bends upward, meaning all the models underpredict the scores of the children that it expects to score lowest. This could be due to the few values of data on lower results, so this curve has little influence on overall estimates. Vocabulary residuals are more spread out than the others, showing a greater variability in Peabody Picture Vocabulary Test scores. Overall, the residual plots suggest the mean model fits the data reasonably well.</span>
-<span id="cb1-363"><a href="#cb1-363" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-364"><a href="#cb1-364" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo = FALSE}</span></span>
-<span id="cb1-365"><a href="#cb1-365" aria-hidden="true" tabindex="-1"></a><span class="co">#for residual</span></span>
-<span id="cb1-366"><a href="#cb1-366" aria-hidden="true" tabindex="-1"></a>math_res <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
-<span id="cb1-367"><a href="#cb1-367" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
-<span id="cb1-368"><a href="#cb1-368" aria-hidden="true" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">Pred =</span> <span class="fu">as.vector</span>(<span class="fu">model.matrix</span>(<span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-369"><a href="#cb1-369" aria-hidden="true" tabindex="-1"></a>                                       <span class="at">data =</span> .) <span class="sc">%*%</span> math_model_exch<span class="sc">$</span>beta),</span>
-<span id="cb1-370"><a href="#cb1-370" aria-hidden="true" tabindex="-1"></a>         <span class="at">Resid =</span> MATHZ <span class="sc">-</span> Pred, <span class="at">Outcome =</span> <span class="st">&quot;Math&quot;</span>)</span>
-<span id="cb1-371"><a href="#cb1-371" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-372"><a href="#cb1-372" aria-hidden="true" tabindex="-1"></a>recog_res <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
-<span id="cb1-373"><a href="#cb1-373" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(RECOGZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
-<span id="cb1-374"><a href="#cb1-374" aria-hidden="true" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">Pred =</span> <span class="fu">as.vector</span>(<span class="fu">model.matrix</span>(<span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-375"><a href="#cb1-375" aria-hidden="true" tabindex="-1"></a>                                       <span class="at">data =</span> .) <span class="sc">%*%</span> recog_model_exch<span class="sc">$</span>beta),</span>
-<span id="cb1-376"><a href="#cb1-376" aria-hidden="true" tabindex="-1"></a>         <span class="at">Resid =</span> RECOGZ <span class="sc">-</span> Pred, <span class="at">Outcome =</span> <span class="st">&quot;Reading Recognition&quot;</span>) </span>
-<span id="cb1-377"><a href="#cb1-377" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-378"><a href="#cb1-378" aria-hidden="true" tabindex="-1"></a> comp_res <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
-<span id="cb1-379"><a href="#cb1-379" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(COMPZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
-<span id="cb1-380"><a href="#cb1-380" aria-hidden="true" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">Pred =</span> <span class="fu">as.vector</span>(<span class="fu">model.matrix</span>(<span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-381"><a href="#cb1-381" aria-hidden="true" tabindex="-1"></a>                                       <span class="at">data =</span> .) <span class="sc">%*%</span> comp_model_ar1<span class="sc">$</span>beta),</span>
-<span id="cb1-382"><a href="#cb1-382" aria-hidden="true" tabindex="-1"></a>         <span class="at">Resid =</span> COMPZ <span class="sc">-</span> Pred, <span class="at">Outcome =</span> <span class="st">&quot;Reading Comprehension&quot;</span>)</span>
-<span id="cb1-383"><a href="#cb1-383" aria-hidden="true" tabindex="-1"></a> </span>
-<span id="cb1-384"><a href="#cb1-384" aria-hidden="true" tabindex="-1"></a> voc_res <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
-<span id="cb1-385"><a href="#cb1-385" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(PPVTZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
-<span id="cb1-386"><a href="#cb1-386" aria-hidden="true" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">Pred =</span> <span class="fu">as.vector</span>(<span class="fu">model.matrix</span>(<span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
-<span id="cb1-387"><a href="#cb1-387" aria-hidden="true" tabindex="-1"></a>                                       <span class="at">data =</span> .) <span class="sc">%*%</span> voc_model_ar1<span class="sc">$</span>beta),</span>
-<span id="cb1-388"><a href="#cb1-388" aria-hidden="true" tabindex="-1"></a>         <span class="at">Resid =</span> PPVTZ <span class="sc">-</span> Pred, <span class="at">Outcome =</span> <span class="st">&quot;Vocabulary&quot;</span>) </span>
-<span id="cb1-389"><a href="#cb1-389" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-390"><a href="#cb1-390" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-393"><a href="#cb1-393" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-394"><a href="#cb1-394" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-resid</span></span>
-<span id="cb1-395"><a href="#cb1-395" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-396"><a href="#cb1-396" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Residuals against predicted values for the four final GEE models. The line is a smoothed trend.&quot;</span></span>
-<span id="cb1-397"><a href="#cb1-397" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-398"><a href="#cb1-398" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(math_res, recog_res, comp_res, voc_res) <span class="sc">%&gt;%</span></span>
-<span id="cb1-399"><a href="#cb1-399" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Pred, <span class="at">y =</span> Resid)) <span class="sc">+</span> </span>
-<span id="cb1-400"><a href="#cb1-400" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">2</span>) <span class="sc">+</span> </span>
-<span id="cb1-401"><a href="#cb1-401" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span> </span>
-<span id="cb1-402"><a href="#cb1-402" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> </span>
-<span id="cb1-403"><a href="#cb1-403" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Outcome) <span class="sc">+</span></span>
-<span id="cb1-404"><a href="#cb1-404" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span>
-<span id="cb1-405"><a href="#cb1-405" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-406"><a href="#cb1-406" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-407"><a href="#cb1-407" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-408"><a href="#cb1-408" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-409"><a href="#cb1-409" aria-hidden="true" tabindex="-1"></a><span class="fu">## Conclusion</span></span>
-<span id="cb1-410"><a href="#cb1-410" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-411"><a href="#cb1-411" aria-hidden="true" tabindex="-1"></a>alicie</span>
-<span id="cb1-412"><a href="#cb1-412" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-413"><a href="#cb1-413" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-414"><a href="#cb1-414" aria-hidden="true" tabindex="-1"></a><span class="fu">## Code for image to be added in data</span></span>
-<span id="cb1-415"><a href="#cb1-415" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-418"><a href="#cb1-418" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-419"><a href="#cb1-419" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-data</span></span>
-<span id="cb1-420"><a href="#cb1-420" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-421"><a href="#cb1-421" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Age-standardized test scores by age for children born preterm and at term.&quot;</span></span>
-<span id="cb1-422"><a href="#cb1-422" aria-hidden="true" tabindex="-1"></a>nlsy_longer <span class="sc">|&gt;</span></span>
-<span id="cb1-423"><a href="#cb1-423" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">c</span>(MATHZ, RECOGZ, COMPZ, PPVTZ), <span class="at">names_to =</span> <span class="st">&quot;Test&quot;</span>, <span class="at">values_to =</span> <span class="st">&quot;Score&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-424"><a href="#cb1-424" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Test =</span> <span class="fu">factor</span>(Test,</span>
-<span id="cb1-425"><a href="#cb1-425" aria-hidden="true" tabindex="-1"></a>                       <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;MATHZ&quot;</span>, <span class="st">&quot;RECOGZ&quot;</span>, <span class="st">&quot;COMPZ&quot;</span>, <span class="st">&quot;PPVTZ&quot;</span>),</span>
-<span id="cb1-426"><a href="#cb1-426" aria-hidden="true" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Math&quot;</span>, <span class="st">&quot;Reading Recognition&quot;</span>, <span class="st">&quot;Reading Comprehension&quot;</span>, <span class="st">&quot;Vocabulary&quot;</span>))) <span class="sc">|&gt;</span> </span>
-<span id="cb1-427"><a href="#cb1-427" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Score), PST0002_XRND <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-428"><a href="#cb1-428" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> Score, <span class="at">color =</span> GA_cat)) <span class="sc">+</span></span>
-<span id="cb1-429"><a href="#cb1-429" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="fu">aes</span>(<span class="at">group =</span> GA_cat), <span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">&quot;line&quot;</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb1-430"><a href="#cb1-430" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Age&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Age-Standardized Test Scores&quot;</span>, <span class="at">color =</span> <span class="st">&quot;Birth status&quot;</span>) <span class="sc">+</span></span>
-<span id="cb1-431"><a href="#cb1-431" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;At term&quot;</span> <span class="ot">=</span> <span class="st">&quot;#D3E7A7&quot;</span>, <span class="st">&quot;Preterm&quot;</span> <span class="ot">=</span> <span class="st">&quot;#FCB2C7&quot;</span>))<span class="sc">+</span></span>
-<span id="cb1-432"><a href="#cb1-432" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Test) <span class="sc">+</span></span>
-<span id="cb1-433"><a href="#cb1-433" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span>
-<span id="cb1-434"><a href="#cb1-434" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-435"><a href="#cb1-435" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-436"><a href="#cb1-436" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-437"><a href="#cb1-437" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-438"><a href="#cb1-438" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-439"><a href="#cb1-439" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-440"><a href="#cb1-440" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-441"><a href="#cb1-441" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-442"><a href="#cb1-442" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-443"><a href="#cb1-443" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-444"><a href="#cb1-444" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-445"><a href="#cb1-445" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-295"><a href="#cb1-295" aria-hidden="true" tabindex="-1"></a>corr_est_table <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb1-296"><a href="#cb1-296" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>Outcome,<span class="sc">~</span>Structure,<span class="sc">~</span><span class="st">`</span><span class="at">2 years apart</span><span class="st">`</span>,<span class="sc">~</span><span class="st">`</span><span class="at">4 years apart</span><span class="st">`</span>,<span class="sc">~</span><span class="st">`</span><span class="at">6 years apart</span><span class="st">`</span>,</span>
+<span id="cb1-297"><a href="#cb1-297" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Math&quot;</span>,<span class="st">&quot;Exchangeable&quot;</span>, <span class="st">&quot;0.54&quot;</span>,<span class="st">&quot;0.54&quot;</span>,<span class="st">&quot;0.54&quot;</span>,</span>
+<span id="cb1-298"><a href="#cb1-298" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Reading Recognition&quot;</span>,<span class="st">&quot;AR1&quot;</span>,<span class="st">&quot;0.70&quot;</span>,<span class="st">&quot;0.50&quot;</span>, <span class="st">&quot;0.35&quot;</span>,</span>
+<span id="cb1-299"><a href="#cb1-299" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Reading Comprehension&quot;</span>, <span class="st">&quot;Exchangeable&quot;</span>, <span class="st">&quot;0.51&quot;</span>,<span class="st">&quot;0.51&quot;</span>,<span class="st">&quot;0.51&quot;</span>,</span>
+<span id="cb1-300"><a href="#cb1-300" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Vocabulary&quot;</span>,<span class="st">&quot;AR1&quot;</span>,<span class="st">&quot;0.60&quot;</span>,<span class="st">&quot;0.36&quot;</span>,<span class="st">&quot;0.21&quot;</span></span>
+<span id="cb1-301"><a href="#cb1-301" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-302"><a href="#cb1-302" aria-hidden="true" tabindex="-1"></a>corr_est_table <span class="sc">|&gt;</span> </span>
+<span id="cb1-303"><a href="#cb1-303" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kbl</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb1-304"><a href="#cb1-304" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>()</span>
+<span id="cb1-305"><a href="#cb1-305" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-306"><a href="#cb1-306" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-307"><a href="#cb1-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-308"><a href="#cb1-308" aria-hidden="true" tabindex="-1"></a>The final models for each outcome was used to assess whether preterm and at term children follow different developmental trajectories. For all four outcomes, the Preterm<span class="sc">\*</span>age interaction was small and not statistically significant (Table 4). Therefore there is no significant evidence that preterm children catch up or fall further behind at term children during their childhood and adolescence, so their predicted trajectories for the different birth status groups are roughly parallel for all the four outcomes.</span>
+<span id="cb1-309"><a href="#cb1-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-312"><a href="#cb1-312" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-313"><a href="#cb1-313" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-coef</span></span>
+<span id="cb1-314"><a href="#cb1-314" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: &quot;Coefficient estimates from the final model for each outcome.* p &lt; 0.05&quot;</span></span>
+<span id="cb1-315"><a href="#cb1-315" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-316"><a href="#cb1-316" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-317"><a href="#cb1-317" aria-hidden="true" tabindex="-1"></a><span class="co">#TABLES</span></span>
+<span id="cb1-318"><a href="#cb1-318" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-319"><a href="#cb1-319" aria-hidden="true" tabindex="-1"></a>coef_table <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb1-320"><a href="#cb1-320" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>Term,<span class="sc">~</span>Math,<span class="sc">~</span><span class="st">`</span><span class="at">Reading Recognition</span><span class="st">`</span>, <span class="sc">~</span><span class="st">`</span><span class="at">Reading Comprehension</span><span class="st">`</span>, <span class="sc">~</span>Vocabulary,</span>
+<span id="cb1-321"><a href="#cb1-321" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Correlation structure&quot;</span>,<span class="st">&quot;Exchangeable&quot;</span>,<span class="st">&quot;AR1&quot;</span>,<span class="st">&quot;Exchangeable&quot;</span>,<span class="st">&quot;AR1&quot;</span>,</span>
+<span id="cb1-322"><a href="#cb1-322" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Preterm&quot;</span>,<span class="st">&quot;-0.72&quot;</span>,<span class="st">&quot;-1.92*&quot;</span>,<span class="st">&quot;-1.47&quot;</span>,<span class="st">&quot;-0.30&quot;</span>,</span>
+<span id="cb1-323"><a href="#cb1-323" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Age (years)&quot;</span>,<span class="st">&quot;0.13*&quot;</span>,<span class="st">&quot;-0.32*&quot;</span>,<span class="st">&quot;-1.42*&quot;</span>,<span class="st">&quot;0.86*&quot;</span>,</span>
+<span id="cb1-324"><a href="#cb1-324" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Preterm*Age&quot;</span>,<span class="st">&quot;-0.05&quot;</span>,<span class="st">&quot;0.04&quot;</span>,<span class="st">&quot;0.06&quot;</span>,<span class="st">&quot;-0.12&quot;</span>,</span>
+<span id="cb1-325"><a href="#cb1-325" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Female&quot;</span>,<span class="st">&quot;-0.42&quot;</span>,<span class="st">&quot;2.33*&quot;</span>,<span class="st">&quot;1.47*&quot;</span>,<span class="st">&quot;0.36&quot;</span>,</span>
+<span id="cb1-326"><a href="#cb1-326" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Maternal education&quot;</span>, <span class="st">&quot;1.80*&quot;</span>,<span class="st">&quot;1.93*&quot;</span>,<span class="st">&quot;1.76*&quot;</span>,<span class="st">&quot;3.02*&quot;</span>,</span>
+<span id="cb1-327"><a href="#cb1-327" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;Maternal age at birth&quot;</span>,<span class="st">&quot;0.35*&quot;</span>,<span class="st">&quot;0.23*&quot;</span>,<span class="st">&quot;0.06*&quot;</span>,<span class="st">&quot;0.26*&quot;</span></span>
+<span id="cb1-328"><a href="#cb1-328" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-329"><a href="#cb1-329" aria-hidden="true" tabindex="-1"></a>coef_table <span class="sc">|&gt;</span> </span>
+<span id="cb1-330"><a href="#cb1-330" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kbl</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb1-331"><a href="#cb1-331" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable_styling</span>()</span>
+<span id="cb1-332"><a href="#cb1-332" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-333"><a href="#cb1-333" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-334"><a href="#cb1-334" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-335"><a href="#cb1-335" aria-hidden="true" tabindex="-1"></a>Although the gap did not change with age, for all four tests preterm children scored lower than at term. In math, preterm children scored 0.7 less than at term children, in reading comprehension this difference was 1.5 points less and in vocabulary it was 0.3 points less, but none of these differences were statistically significant (p = 0.30, p = 0.09, and p = 0.77, respectively). In reading recognition, however, there was significant evidence that preterm children scored about 1.9 points lower than at term children. These results show smaller gaps than described in other research papers <span class="co">[</span><span class="ot">@allotey2018cognitive; @bhutta2002cognitive</span><span class="co">]</span>, and is likely because most likely the preterm children were moderate to late preterm, rather than extremely preterm children, which would possibly lead to more extreme results <span class="co">[</span><span class="ot">@mangin2017cognitive</span><span class="co">]</span>.</span>
+<span id="cb1-336"><a href="#cb1-336" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-337"><a href="#cb1-337" aria-hidden="true" tabindex="-1"></a>Other interesting findings from the models show that maternal education was significant for all outcomes, and associated with scores of about 1.8 points higher per year of education in math, 1.9 in reading recognition, 1.8 in reading comprehension and 3.0 in vocabulary (all p values <span class="sc">\&lt;</span>0.001). Comparing children whose mother attended college and not, the point difference could range between around 7 to 12 points, which is much larger than the preterm gap. Mothers who conceived when older had their children score higher on every test (all p values <span class="sc">\&lt;</span> 0.01), and girls scored significantly higher than boys in reading recognition (2.9 additional points, p <span class="sc">\&lt;</span>0.001) and in reading comprehension (1.5 additional points, p <span class="sc">\&lt;</span>0.001), with no significant sex difference in math or vocabulary.</span>
+<span id="cb1-338"><a href="#cb1-338" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-339"><a href="#cb1-339" aria-hidden="true" tabindex="-1"></a>The residual plots for the four final models are shown in Figure 2. For all four outcomes, the residuals are centered around zero across most of the range of predicted values, and the smoothed trend stays roughly horizontal and around zero for the most part, which agrees with the linear mean models proposed. The exception is at the lowest predicted scores, where in every panel the line bends upward, meaning all the models underpredict the scores of the children that it expects to score lowest. This could be due to the few values of data on lower results, so this curve has little influence on overall estimates. Vocabulary residuals are more spread out than the others, showing a greater variability in Peabody Picture Vocabulary Test scores. Overall, the residual plots suggest the mean model fits the data reasonably well.</span>
+<span id="cb1-340"><a href="#cb1-340" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-341"><a href="#cb1-341" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, echo = FALSE}</span></span>
+<span id="cb1-342"><a href="#cb1-342" aria-hidden="true" tabindex="-1"></a><span class="co">#for residual</span></span>
+<span id="cb1-343"><a href="#cb1-343" aria-hidden="true" tabindex="-1"></a>math_res <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
+<span id="cb1-344"><a href="#cb1-344" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
+<span id="cb1-345"><a href="#cb1-345" aria-hidden="true" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">Pred =</span> <span class="fu">as.vector</span>(<span class="fu">model.matrix</span>(<span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-346"><a href="#cb1-346" aria-hidden="true" tabindex="-1"></a>                                       <span class="at">data =</span> .) <span class="sc">%*%</span> math_model_exch<span class="sc">$</span>beta),</span>
+<span id="cb1-347"><a href="#cb1-347" aria-hidden="true" tabindex="-1"></a>         <span class="at">Resid =</span> MATHZ <span class="sc">-</span> Pred, <span class="at">Outcome =</span> <span class="st">&quot;Math&quot;</span>)</span>
+<span id="cb1-348"><a href="#cb1-348" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-349"><a href="#cb1-349" aria-hidden="true" tabindex="-1"></a>recog_res <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
+<span id="cb1-350"><a href="#cb1-350" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(RECOGZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
+<span id="cb1-351"><a href="#cb1-351" aria-hidden="true" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">Pred =</span> <span class="fu">as.vector</span>(<span class="fu">model.matrix</span>(<span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-352"><a href="#cb1-352" aria-hidden="true" tabindex="-1"></a>                                       <span class="at">data =</span> .) <span class="sc">%*%</span> recog_model_exch<span class="sc">$</span>beta),</span>
+<span id="cb1-353"><a href="#cb1-353" aria-hidden="true" tabindex="-1"></a>         <span class="at">Resid =</span> RECOGZ <span class="sc">-</span> Pred, <span class="at">Outcome =</span> <span class="st">&quot;Reading Recognition&quot;</span>) </span>
+<span id="cb1-354"><a href="#cb1-354" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-355"><a href="#cb1-355" aria-hidden="true" tabindex="-1"></a> comp_res <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
+<span id="cb1-356"><a href="#cb1-356" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(COMPZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
+<span id="cb1-357"><a href="#cb1-357" aria-hidden="true" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">Pred =</span> <span class="fu">as.vector</span>(<span class="fu">model.matrix</span>(<span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-358"><a href="#cb1-358" aria-hidden="true" tabindex="-1"></a>                                       <span class="at">data =</span> .) <span class="sc">%*%</span> comp_model_ar1<span class="sc">$</span>beta),</span>
+<span id="cb1-359"><a href="#cb1-359" aria-hidden="true" tabindex="-1"></a>         <span class="at">Resid =</span> COMPZ <span class="sc">-</span> Pred, <span class="at">Outcome =</span> <span class="st">&quot;Reading Comprehension&quot;</span>)</span>
+<span id="cb1-360"><a href="#cb1-360" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb1-361"><a href="#cb1-361" aria-hidden="true" tabindex="-1"></a> voc_res <span class="ot">&lt;-</span> nlsy_longer <span class="sc">%&gt;%</span> </span>
+<span id="cb1-362"><a href="#cb1-362" aria-hidden="true" tabindex="-1"></a>  <span class="fu">drop_na</span>(PPVTZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) <span class="sc">%&gt;%</span></span>
+<span id="cb1-363"><a href="#cb1-363" aria-hidden="true" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">Pred =</span> <span class="fu">as.vector</span>(<span class="fu">model.matrix</span>(<span class="sc">~</span> GA_cat <span class="sc">*</span> age <span class="sc">+</span> sex  <span class="sc">+</span> HGCREV1986_1986 <span class="sc">+</span> MAGEBIR_XRND,</span>
+<span id="cb1-364"><a href="#cb1-364" aria-hidden="true" tabindex="-1"></a>                                       <span class="at">data =</span> .) <span class="sc">%*%</span> voc_model_ar1<span class="sc">$</span>beta),</span>
+<span id="cb1-365"><a href="#cb1-365" aria-hidden="true" tabindex="-1"></a>         <span class="at">Resid =</span> PPVTZ <span class="sc">-</span> Pred, <span class="at">Outcome =</span> <span class="st">&quot;Vocabulary&quot;</span>) </span>
+<span id="cb1-366"><a href="#cb1-366" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-367"><a href="#cb1-367" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-370"><a href="#cb1-370" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-371"><a href="#cb1-371" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-resid</span></span>
+<span id="cb1-372"><a href="#cb1-372" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-373"><a href="#cb1-373" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Residuals against predicted values for the four final GEE models. The line is a smoothed trend.&quot;</span></span>
+<span id="cb1-374"><a href="#cb1-374" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-375"><a href="#cb1-375" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(math_res, recog_res, comp_res, voc_res) <span class="sc">%&gt;%</span></span>
+<span id="cb1-376"><a href="#cb1-376" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Pred, <span class="at">y =</span> Resid)) <span class="sc">+</span> </span>
+<span id="cb1-377"><a href="#cb1-377" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> .<span class="dv">2</span>) <span class="sc">+</span> </span>
+<span id="cb1-378"><a href="#cb1-378" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>) <span class="sc">+</span> </span>
+<span id="cb1-379"><a href="#cb1-379" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> </span>
+<span id="cb1-380"><a href="#cb1-380" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Outcome) <span class="sc">+</span></span>
+<span id="cb1-381"><a href="#cb1-381" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span>
+<span id="cb1-382"><a href="#cb1-382" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-383"><a href="#cb1-383" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-384"><a href="#cb1-384" aria-hidden="true" tabindex="-1"></a><span class="fu">## Conclusion</span></span>
+<span id="cb1-385"><a href="#cb1-385" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-386"><a href="#cb1-386" aria-hidden="true" tabindex="-1"></a>alicie</span>
+<span id="cb1-387"><a href="#cb1-387" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-388"><a href="#cb1-388" aria-hidden="true" tabindex="-1"></a><span class="fu">## Code for image to be added in data</span></span>
+<span id="cb1-389"><a href="#cb1-389" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-392"><a href="#cb1-392" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-393"><a href="#cb1-393" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-data</span></span>
+<span id="cb1-394"><a href="#cb1-394" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-395"><a href="#cb1-395" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: &quot;Age-standardized test scores by age for children born preterm and at term.&quot;</span></span>
+<span id="cb1-396"><a href="#cb1-396" aria-hidden="true" tabindex="-1"></a>nlsy_longer <span class="sc">|&gt;</span></span>
+<span id="cb1-397"><a href="#cb1-397" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="fu">c</span>(MATHZ, RECOGZ, COMPZ, PPVTZ), <span class="at">names_to =</span> <span class="st">&quot;Test&quot;</span>, <span class="at">values_to =</span> <span class="st">&quot;Score&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-398"><a href="#cb1-398" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Test =</span> <span class="fu">factor</span>(Test,</span>
+<span id="cb1-399"><a href="#cb1-399" aria-hidden="true" tabindex="-1"></a>                       <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;MATHZ&quot;</span>, <span class="st">&quot;RECOGZ&quot;</span>, <span class="st">&quot;COMPZ&quot;</span>, <span class="st">&quot;PPVTZ&quot;</span>),</span>
+<span id="cb1-400"><a href="#cb1-400" aria-hidden="true" tabindex="-1"></a>                       <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Math&quot;</span>, <span class="st">&quot;Reading Recognition&quot;</span>, <span class="st">&quot;Reading Comprehension&quot;</span>, <span class="st">&quot;Vocabulary&quot;</span>))) <span class="sc">|&gt;</span> </span>
+<span id="cb1-401"><a href="#cb1-401" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Score), PST0002_XRND <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-402"><a href="#cb1-402" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> age, <span class="at">y =</span> Score, <span class="at">color =</span> GA_cat)) <span class="sc">+</span></span>
+<span id="cb1-403"><a href="#cb1-403" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="fu">aes</span>(<span class="at">group =</span> GA_cat), <span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">&quot;line&quot;</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb1-404"><a href="#cb1-404" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Age&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Age-Standardized Test Scores&quot;</span>, <span class="at">color =</span> <span class="st">&quot;Birth status&quot;</span>) <span class="sc">+</span></span>
+<span id="cb1-405"><a href="#cb1-405" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">&quot;At term&quot;</span> <span class="ot">=</span> <span class="st">&quot;#D3E7A7&quot;</span>, <span class="st">&quot;Preterm&quot;</span> <span class="ot">=</span> <span class="st">&quot;#FCB2C7&quot;</span>))<span class="sc">+</span></span>
+<span id="cb1-406"><a href="#cb1-406" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Test) <span class="sc">+</span></span>
+<span id="cb1-407"><a href="#cb1-407" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>()</span>
+<span id="cb1-408"><a href="#cb1-408" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
