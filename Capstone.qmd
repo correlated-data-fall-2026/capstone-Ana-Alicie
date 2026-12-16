@@ -49,10 +49,11 @@ n_distinct(recog_data$CPUBID_XRND)
 n_distinct(comp_data$CPUBID_XRND)
 n_distinct(voc_data$CPUBID_XRND)
 ```
+
 ```{r}
 data_table <- tribble(
-  ~`Area of Study (Outcome)`, ~`Number of Observations`, ~`Number of Children`,
-  "Math","30511","8086",
+  ~`Outcome`, ~`Number of Observations`, ~`Number of Children`,
+  "Mathematics","30511","8086",
   "Reading Recognition","30389", "8074",
   "Reading Comprehension","25984", "7788",
   "Vocabulary","18059","8332"
@@ -61,7 +62,6 @@ data_table |>
   kbl() |> 
   kable_styling()
 ```
-
 
 ```{r}
 #| label: fig-data
@@ -75,13 +75,11 @@ nlsy_longer |>
   filter(!is.na(Score), PST0002_XRND > 0) |>
   ggplot(aes(x = age, y = Score, color = GA_cat)) +
   stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
-  labs(x = "Age", y = "Age-standardized PIAT scores", color = "Birth status") +
+  labs(x = "Age", y = "Age-Standardized Test Scores", color = "Birth status") +
   scale_color_manual(values = c("At term" = "#D3E7A7", "Preterm" = "#FCB2C7"))+
   facet_wrap(~ Test) +
   theme_classic()
 ```
-
-
 
 ```{r}
 library(geeM) # for GEE
@@ -193,8 +191,6 @@ voc_model_exch <- voc_data %>%
 summary(voc_model_exch)
 ```
 
-
-
 ```{r}
 #code from last mp
 #for residual
@@ -223,7 +219,6 @@ recog_res <- nlsy_longer %>%
          Resid = PPVTZ - Pred, Outcome = "Vocabulary") 
 ```
 
-
 ```{r}
 #| label: fig-resid
 #| echo: false
@@ -237,7 +232,6 @@ bind_rows(math_res, recog_res, comp_res, voc_res) %>%
   facet_wrap(~ Outcome) +
   theme_classic()
 ```
-
 
 ```{r}
 #| label: tbl-corstr
@@ -282,8 +276,6 @@ corr_est_table |>
 
 ```
 
-
-
 ```{r}
 #| label: tbl-coef
 #| tbl-cap: "Coefficient estimates from the final model for each outcome.* p < 0.05"
@@ -308,5 +300,3 @@ coef_table |>
 
 
 ```
-
-
