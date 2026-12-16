@@ -1,24 +1,54 @@
 ---
-title: "Capstone"
-format: html
-editor: visual
+title: "Do Preterms Catch Up? A Longitudinal Analysis"
+author: "Ana and Alicie"
+date: '`r format(Sys.Date(), "%B %d, %Y")`'
+format: 
+  html:
+    code-tools: 
+      source: true    # Shows "View Source"
+      toggle: false   # Hides the options to show/hide code chunks
+      caption: none   # Removes the "Code" caption (optional)
+    toc: true
+    toc-depth: 2
+    embed-resources: true
+bibliography: Capstone.Library.bib
 ---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message=FALSE, warning=FALSE)
+```
 
-## Quarto
-
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
-
-## Running Code
-
-```{r}
+```{r,  echo = FALSE, results = "hide"}
 source("cleaning.R")
 library(tidyverse)
 library(tidyr)
 library(tibble)
 library(kableExtra)
+library(geeM)
 ```
 
-```{r}
+## Introduction
+
+  Preterm birth, defined as birth before 37 weeks of gestation, has been associated with lower cognitive and academic performance in childhood. A systematic review and meta-analysis of 74 studies found that children born preterm generally had lower cognitive scores and poorer performance in reading and mathematics than children born at term [@allotey2018cognitive]. Similarly, another meta-analysis of school-aged children found that children born preterm had lower cognitive scores since there is less time in the womb for them to develop, and that greater gestational length and birth weight were associated with higher cognitive scores [@bhutta2002cognitive]. These findings suggest that preterm birth may be associated with differences in cognitive development later in childhood.
+
+  However, comparing the cognitive skills of different children at one age cannot fully reveal the pattern of cognitive development. Children born preterm who initially have lower scores might catch up with children born at term over time or remain behind. Therefore, it is important to examine how cognitive scores change as children grow older.
+
+  Some previous longitudinal studies have suggested that cognitive development may not follow the same pattern for all children born preterm. For example, Mangin et al. found that although children born very preterm consistently scored lower than children born at term, both groups showed relatively stable cognitive trajectories from ages 4 to 12 [@mangin2017cognitive]. Another study found more variation among children born preterm, with some children born preterm improving their cognitive performance relative to their peers over time, while others fell behind [@staalnacke2015individual]. 
+  
+  Building on these findings, our research question is whether children born preterm experience different trajectories of cognitive development across childhood and adolescence compared with children born at term. Using repeated assessments from the Peabody Individual Achievement Test (PIAT) and the Peabody Picture Vocabulary Test-Revised (PPVT-R), this paper examines how average age-standardized scores in mathematics, reading recognition, reading comprehension, and vocabulary change with age and birth status after accounting for child sex, maternal education, and maternal age at childbirth. 
+
+
+## Data
+
+  This study used data from the National Longitudinal Survey of Youth 1979 Child and Young Adult (NLSY79-CYA) [@nlsy], created by the US Bureau of Labor Statistics, which follows thousands of children born to women who participated in the original NLSY79, a nationally representative survey of young people in the United States. The study tracks these children’s development from childhood into adulthood, including their transition from school to work. Data were collected every two years beginning in 1986. For the longitudinal analysis, the data used was collected between 1986 and 2014, including information on children’s demographics, family background, health and prenatal history, schooling, and cognitive development. 
+  
+  The four outcomes were measures of children’s cognitive and academic performance. The Peabody Individual Achievement Test (PIAT) was used to assess children’s academic performance in mathematics, reading recognition, and reading comprehension. The Peabody Picture Vocabulary Test-Revised (PPVT-R) was used to assess children’s receptive vocabulary, or their ability to understand spoken words. All four scores were standardized by age using national norms, with a mean of 100 and a standard deviation of 15. A child who maintains the same standardized score over time is keeping pace with same-age peers, while an increase or decrease in scores indicates a change in performance relative to those peers.
+  
+  The main predictor was preterm birth status. Children were classified as ‘Preterm’ if they were born before 37 weeks of gestation and as ‘At term’ otherwise. Other predictors included the child’s age at each assessment, sex, maternal education, and maternal age at childbirth. Maternal education was measured by the highest grade the mother had completed by 1986.
+
+  For each outcome, the observations with missing values for the test score were removed, birth status, age, sex, maternal education, or maternal age at childbirth. This left 30,511 mathematics observations from 8,086 children, 30,389 reading recognition observations from 8,074 children, 25,984 reading comprehension observations from 7,788 children, and 18,059 vocabulary observations from 8,332 children (Table 1). Within each dataset, observations were sorted by child ID and then by age to ensure that repeated measurements for each child were in chronological order.
+
+
+```{r, echo = FALSE, results = "hide"}
 math_data <- nlsy_longer %>% 
   drop_na(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
   arrange(CPUBID_XRND, age) %>%
@@ -50,7 +80,12 @@ n_distinct(comp_data$CPUBID_XRND)
 n_distinct(voc_data$CPUBID_XRND)
 ```
 
+
 ```{r}
+#| label: tbl-datapts
+#| tbl-cap: "Number of observations and number of children included in the data analysis, after removing missing values." 
+#| echo: false
+
 data_table <- tribble(
   ~`Outcome`, ~`Number of Observations`, ~`Number of Children`,
   "Mathematics","30511","8086",
@@ -63,34 +98,63 @@ data_table |>
   kable_styling()
 ```
 
-```{r}
-#| label: fig-data
-#| echo: false
-#| fig-cap: "Age-standardized test scores by age for children born preterm and at term."
-nlsy_longer |>
-  pivot_longer(c(MATHZ, RECOGZ, COMPZ, PPVTZ), names_to = "Test", values_to = "Score") |>
-  mutate(Test = factor(Test,
-                       levels = c("MATHZ", "RECOGZ", "COMPZ", "PPVTZ"),
-                       labels = c("Math", "Reading Recognition", "Reading Comprehension", "Vocabulary"))) |> 
-  filter(!is.na(Score), PST0002_XRND > 0) |>
-  ggplot(aes(x = age, y = Score, color = GA_cat)) +
-  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
-  labs(x = "Age", y = "Age-Standardized Test Scores", color = "Birth status") +
-  scale_color_manual(values = c("At term" = "#D3E7A7", "Preterm" = "#FCB2C7"))+
-  facet_wrap(~ Test) +
-  theme_classic()
-```
 
-```{r}
-library(geeM) # for GEE
-library(kableExtra) # for the table
+[add figure and explanation]
+
+
+
+
+
+## Methods
+### Model selection
+
+  It cannot be assumed that our data points are independent of one another. Each child was tested several times, and a child who scores high at age 6 is likely to score high again at age 8, so scores from the same child are most likely correlated. One way to account for this correlation is to use Generalized Estimating Equations [@liang1986longitudinal], or GEE for short, which was fit with the R package geeM [@mcdaniel2013geem]. R [@rlanguage] was used for all data analysis.
+
+  GEE is an estimating approach to a model when observations of the same individual or unit are naturally correlated. Observations in our data are grouped by each individual child, and the model treats the scores within a cluster as correlated while treating different children as independent. There are two parts in GEE: a mean model, which describes how the average scores are related to the predictors, and a working correlation structure, which is the hypothesized pattern of how the clustered observations relate to one another. The term “working” describes a correlations structure that must not necessarily be correct.
+
+  GEE was chosen as the method to calculate our research question because the research question asks about the overall population average, which is what GEE answers, and not each individual's average, which, if that was the case, another method should have been used. One of the biggest advantages of using GEE is that it requires very few assumptions. The mean model must be correct, and robust standard errors remain valid even if the working correlation is misspecified.
+
+### Mean Models
+
+  Each of the four outcomes had the same predictors.
+
+
+$$
+\begin{aligned}
+E[\text{Math}] &= \beta_0 + \beta_1\,\text{Preterm} + \beta_2\,\text{Age} + \beta_3\,(\text{Preterm} \times \text{Age}) 
++ \beta_4\,\text{Female} + \beta_5\,\text{MatEd}+ \beta_6\,\text{MatAge} \\[6pt]
+E[\text{Recognition}] &= \beta_0 + \beta_1\,\text{Preterm} + \beta_2\,\text{Age} + \beta_3\,(\text{Preterm} \times \text{Age}) 
++\beta_4\,\text{Female} + \beta_5\,\text{MatEd} + \beta_6\,\text{MatAge} \\[6pt]
+E[\text{Comprehension}] &= \beta_0 + \beta_1\,\text{Preterm} + \beta_2\,\text{Age} + \beta_3\,(\text{Preterm} \times \text{Age}) 
+ +\beta_4\,\text{Female} + \beta_5\,\text{MatEd} + \beta_6\,\text{MatAge} \\[6pt]
+E[\text{Vocabulary}] &= \beta_0 + \beta_1\,\text{Preterm} + \beta_2\,\text{Age} + \beta_3\,(\text{Preterm} \times \text{Age}) 
+ +\beta_4\,\text{Female} + \beta_5\,\text{MatEd} + \beta_6\,\text{MatAge}
+\end{aligned}
+$$
+  
+  Birth status is a categorical predictor (each child is ‘Preterm’ or ‘At term', the latter being our reference level), as well as Sex (biological sex is either ‘Male’ or ‘Female’, with 'Male' as our reference level). Age is measured in years and treated as continuous, maternal education is the highest grade the mother had completed by 1986, and maternal age is the mother's age at the child's birth.
+
+  The term 'Preterm x Age' includes the separate effects of birth status and age, plus their interaction, which allows the slopes of the lines based on birth status to differ. The models are linear because the four outcomes are continuous scores. The relationship between age and the score was treated as a straight line. 
+
+  The predictors ‘Sex’, ‘Maternal education’ and ‘Maternal age’ were used as control variables  because each is related to both preterm birth and children's test scores. For example, less educated mothers might be more likely to give birth early, and their children might tend to score lower [@bhutta2002cognitive]. Not including these variables could  make preterm birth look responsible for differences that come from family background.
+
+
+
+### Working Correlation Structures
+
+  The three working correlations tested for all the four models are:
+
+* Independence: assumes independence in all scores, like in ordinary linear regression.
+* Exchangeable: assumes any two scores of the same child are equally correlated, no matter how far apart in time. 
+* First Order Autoregressive (AR(1)): assumes that scores by the same child that are taken closer in time are more correlated than scores of tests taken far apart. 
+
+```{r, echo = FALSE, results = "hide"}
 #data for math
 math_data <- nlsy_longer %>% 
   drop_na(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)%>%
   as.data.frame()
   
 #possible corstrs
-
 math_model_indep <- math_data %>% 
   geem(MATHZ ~ GA_cat * age + sex + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'independence')
@@ -110,14 +174,14 @@ math_model_exch <- math_data %>%
 summary(math_model_exch) 
 ```
 
-```{r}
-#data for recog
+
+```{r, echo = FALSE, results = "hide"}
+#data for reading recognition
 recog_data <- nlsy_longer %>% 
   drop_na(RECOGZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)%>%
   as.data.frame()
   
 #possible corstrs
-
 recog_model_indep <- recog_data %>% 
   geem(RECOGZ ~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'independence')
@@ -137,14 +201,13 @@ recog_model_exch <- recog_data %>%
 summary(recog_model_exch) 
 ```
 
-```{r}
-#data for comprehension
+```{r, echo = FALSE, results = "hide"}
+#data for reading comprehension
 comp_data <- nlsy_longer %>% 
   drop_na(COMPZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)%>%
   as.data.frame()
 
 #possible corstrs
-
 comp_model_indep <- comp_data %>% 
   geem(COMPZ ~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'independence')
@@ -164,14 +227,13 @@ comp_model_exch <- comp_data %>%
 summary(comp_model_exch)
 ```
 
-```{r}
-#data for vocab
+```{r, echo = FALSE, results = "hide"}
+#data for vocabulary
 voc_data <- nlsy_longer %>% 
   drop_na(PPVTZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND)%>%
   as.data.frame()
 
 #possible corstrs
-
 voc_model_indep <- voc_data %>% 
   geem(PPVTZ ~ GA_cat * age + sex  + HGCREV1986_1986 + MAGEBIR_XRND,
        data = ., id = CPUBID_XRND, corstr = 'independence')
@@ -191,8 +253,107 @@ voc_model_exch <- voc_data %>%
 summary(voc_model_exch)
 ```
 
+  To choose between structures, the model-based standard errors were compared with the robust standard errors. A small gap between the two means the correlation structure is closer to the truth. For each of the working correlation structures, the percentage difference between the two standard errors of each coefficient was calculated and then averaged across all the coefficients in the model (Table 2). The structure with the smallest average difference was selected. 
+
+```{r, echo = FALSE, results = "hide"}
+# Each percent difference was manually calculated, for all coefficients for all possible correlation structures for the four outcome models
+# An example calculation is for the math model using 'independence'corstr, we have the GA-catPreterm (a preterm child) model SE equal to 0.57680 and a robust SE equal to 0.86150. We subtracted the robust by the model SE and divided over the robust SE, and got the absolute value to get a percentage difference
+abs((0.86150- 0.57680)/0.57680)
+#We did this calculation for all predictor estimates for the independence corstr, and got an average of 45.2% difference between model and robust SE, which means this corstr is far from the truth
+
+```
+
+
+
 ```{r}
-#code from last mp
+#| label: tbl-corstr
+#| tbl-cap: "Average percentage difference between model-based and robust standard errors for each working correlation structure. Lower values indicate a better fit; the selected structure for each outcome is in bold."
+#| echo: false
+
+corr_table <- tribble(
+  ~Outcome,    ~Independence, ~Exchangeable, ~AR1,
+  "Math",  "45.2%",   "5.6%","10.5%", 
+  "Reading Recognition","39.4%",   "10.1%", "3.6%", 
+  "Reading Comprehension","36.5%",  "5.4%","8.4%", 
+  "Vocabulary", "22.5%",  "5.7%", "5.3%", 
+)
+
+corr_table |> 
+  kbl() |> 
+  kable_styling()
+
+```
+
+
+
+  This resulted in an exchangeable structure for Math (5.6%) and Reading comprehension (5.4%), and an AR(1) structure for Reading Recognition (3.6%) and Vocabulary (5.3%). 
+
+  The p values were based on robust standard errors using a significance level of 0.05. The models chosen were checked with residual plots. If a model is appropriate, residuals plotted against the predicted values should be centered around zero and have no curve or trend.
+
+
+
+## Results
+
+  The estimated correlations show that repeated scores from the same child are strongly related. Using an exchangeable correlation structure, any two math scores from the same child have a correlation of about 0.54 and any two reading comprehension scores have a correlation of about 0.51 (Table 3). Using an AR(1) correlation structure, consecutive reading recognition scores (two years apart) have a correlation of around 0.70, and this value drops exponentially as the tests are compared with a test more distant in time. Consecutive vocabulary scores have a correlation of 0.60. 
+  
+  
+
+```{r}
+#| label: tbl-corr
+#| tbl-cap: "Estimated correlation between two scores from the same child, and how they differ by time, under the chosen working correlation structure for each outcome."
+#| echo: false
+
+
+corr_est_table <- tribble(
+  ~Outcome,~Structure,~`2 years apart`,~`4 years apart`,~`6 years apart`,
+  "Math","Exchangeable", "0.54","0.54","0.54",
+  "Reading Recognition","AR1","0.70","0.50", "0.35",
+  "Reading Comprehension", "Exchangeable", "0.51","0.51","0.51",
+  "Vocabulary","AR1","0.60","0.36","0.21"
+)
+corr_est_table |> 
+  kbl() |> 
+  kable_styling()
+
+```
+
+ 
+ 
+  The final models for each outcome was used to assess whether preterm and at term children follow different developmental trajectories.  For all four outcomes, the Preterm*age interaction was small and not statistically significant (Table 4). Therefore there is no significant evidence that preterm children catch up or fall further behind at term children during their childhood and adolescence, so their predicted trajectories for the different birth status groups are roughly parallel for all the four outcomes.
+  
+  
+```{r}
+#| label: tbl-coef
+#| tbl-cap: "Coefficient estimates from the final model for each outcome.* p < 0.05"
+#| echo: false
+
+#TABLES
+
+coef_table <- tribble(
+  ~Term,~Math,~`Reading Recognition`, ~`Reading Comprehension`, ~Vocabulary,
+  "Correlation structure","Exchangeable","AR1","Exchangeable","AR1",
+  "Preterm","-0.72","-1.92*","-1.47","-0.30",
+  "Age (years)","0.13*","-0.32*","-1.42*","0.86*",
+  "Preterm*Age","-0.05","0.04","0.06","-0.12",
+  "Female","-0.42","2.33*","1.47*","0.36",
+  "Maternal education", "1.80*","1.93*","1.76*","3.02*",
+  "Maternal age at birth","0.35*","0.23*","0.06*","0.26*"
+)
+coef_table |> 
+  kbl() |> 
+  kable_styling()
+
+```
+
+
+
+  Although the gap did not change with age, for all four tests preterm children scored lower than at term. In math, preterm children scored 0.7 less than at term children, in reading comprehension this difference was 1.5 points less and in vocabulary it was 0.3 points less, but none of these differences were statistically significant (p = 0.30, p = 0.09, and p = 0.77, respectively). In reading recognition, however, there was significant evidence that preterm children scored about 1.9 points lower than at term children. These results show smaller gaps than described in other research papers [@allotey2018cognitive; @bhutta2002cognitive], and is likely because most likely the preterm children were moderate to late preterm, rather than extremely preterm children, which would possibly lead to more extreme results [@mangin2017cognitive].
+
+  Other interesting findings from the models show that maternal education was significant for all outcomes, and associated with scores of about 1.8 points higher per year of education in math, 1.9 in reading recognition, 1.8 in reading comprehension and 3.0 in vocabulary (all p values <0.001). Comparing children whose mother attended college and not, the point difference could range between around 7 to 12 points, which is much larger than the preterm gap. Mothers who conceived when older had their children score higher on every test (all p values < 0.01), and girls scored significantly higher than boys in reading recognition (2.9 additional points, p <0.001) and in reading comprehension (1.5 additional points, p <0.001), with no significant sex difference in math or vocabulary.
+
+  The residual plots for the four final models are shown in Figure 2. For all four outcomes, the residuals are centered around zero across most of the range of predicted values, and the smoothed trend stays roughly horizontal and around zero for the most part, which agrees with the linear mean models proposed. The exception is at the lowest predicted scores, where in every panel the line bends upward, meaning all the models underpredict the scores of the children that it expects to score lowest. This could be due to the few values of data on lower results, so this curve has little influence on overall estimates. Vocabulary residuals are more spread out than the others, showing a greater variability in Peabody Picture Vocabulary Test scores. Overall, the residual plots suggest the mean model fits the data reasonably well.
+
+```{r, echo = FALSE}
 #for residual
 math_res <- nlsy_longer %>% 
   drop_na(MATHZ, GA_cat, age, sex, HGCREV1986_1986, MAGEBIR_XRND) %>%
@@ -233,70 +394,41 @@ bind_rows(math_res, recog_res, comp_res, voc_res) %>%
   theme_classic()
 ```
 
-```{r}
-#| label: tbl-corstr
-#| tbl-cap: "Average percentage difference between model-based and robust standard errors for each working correlation structure. Lower values indicate a better fit; the selected structure for each outcome is in bold."
-#| echo: false
-library(tibble)
-library(kableExtra)
-
-#TABLES
-
-corr_table <- tribble(
-  ~Outcome,    ~Independence, ~Exchangeable, ~AR1,
-  "Math",  "45.2%",   "5.6%","10.5%", 
-  "Reading Recognition","39.4%",   "10.1%", "3.6%", 
-  "Reading Comprehension","36.5%",  "5.4%","8.4%", 
-  "Vocabulary", "22.5%",  "5.7%", "5.3%", 
-)
-corr_table |> 
-  kbl() |> 
-  kable_styling()
 
 
+## Conclusion
 
-```
+alicie
+
+
+## Code for image to be added in data
 
 ```{r}
-#| label: tbl-corr
-#| tbl-cap: "Estimated correlation between two scores from the same child, and how they differ by time, under the chosen working correlation structure for each outcome."
+#| label: fig-data
 #| echo: false
-
-
-corr_est_table <- tribble(
-  ~Outcome,~Structure,~`2 years apart`,~`4 years apart`,~`6 years apart`,
-  "Math","Exchangeable", "0.54","0.54","0.54",
-  "Reading Recognition","AR1","0.70","0.50", "0.35",
-  "Reading Comprehension", "Exchangeable", "0.51","0.51","0.51",
-  "Vocabulary","AR1","0.60","0.36","0.21"
-)
-corr_est_table |> 
-  kbl() |> 
-  kable_styling()
-
+#| fig-cap: "Age-standardized test scores by age for children born preterm and at term."
+nlsy_longer |>
+  pivot_longer(c(MATHZ, RECOGZ, COMPZ, PPVTZ), names_to = "Test", values_to = "Score") |>
+  mutate(Test = factor(Test,
+                       levels = c("MATHZ", "RECOGZ", "COMPZ", "PPVTZ"),
+                       labels = c("Math", "Reading Recognition", "Reading Comprehension", "Vocabulary"))) |> 
+  filter(!is.na(Score), PST0002_XRND > 0) |>
+  ggplot(aes(x = age, y = Score, color = GA_cat)) +
+  stat_summary(aes(group = GA_cat), fun = mean, geom = "line", linewidth = 1.5) +
+  labs(x = "Age", y = "Age-Standardized Test Scores", color = "Birth status") +
+  scale_color_manual(values = c("At term" = "#D3E7A7", "Preterm" = "#FCB2C7"))+
+  facet_wrap(~ Test) +
+  theme_classic()
 ```
 
-```{r}
-#| label: tbl-coef
-#| tbl-cap: "Coefficient estimates from the final model for each outcome.* p < 0.05"
-#| echo: false
-
-#TABLES
-
-coef_table <- tribble(
-  ~Term,~Math,~`Reading Recognition`, ~`Reading Comprehension`, ~Vocabulary,
-  "Correlation structure","Exchangeable","AR1","Exchangeable","AR1",
-  "Preterm","-0.72","-1.92*","-1.47","-0.30",
-  "Age (years)","0.13*","-0.32*","-1.42*","0.86*",
-  "Preterm*Age","-0.05","0.04","0.06","-0.12",
-  "Female","-0.42","2.33*","1.47*","0.36",
-  "Maternal education", "1.80*","1.93*","1.76*","3.02*",
-  "Maternal age at birth","0.35*","0.23*","0.06*","0.26*"
-)
-coef_table |> 
-  kbl() |> 
-  kable_styling()
 
 
 
-```
+
+
+
+
+
+
+
+
